@@ -48,7 +48,7 @@ def note_number(name):
 class Track:
     def __init__(self, song, name, instrument, volume=1.0, pan=0.0, reverb=0.25,
                  transpose=0, release=None, cents=0, vibrato=None, autopan=None,
-                 bend_range=2.0):
+                 bend_range=2.0, gate=0.98):
         self.song, self.name = song, name
         self.instrument = instrument
         self.volume, self.pan, self.reverb = volume, pan, reverb
@@ -61,18 +61,27 @@ class Track:
         self.autopan = autopan
         self.release = release
         self.bend_range = float(bend_range)
+        gate_val = float(gate)
+        if not math.isfinite(gate_val) or gate_val <= 0:
+            raise ValueError(f"gate must be a finite float > 0, got {gate!r}")
+        self.gate = gate_val
         self.events = []  # (start_beat, beats, key, velocity, bend or None)
         self.pedals = []  # (start_beat, end_beat) sustain pedal CC64 intervals
 
     @staticmethod
-    def _parse_chord_keys(chord, transpose=0):
-        """Convert a chord string ('C4+E4+G4') or sequence into sorted MIDI keys."""
+    def _to_midi_key(item, transpose=0):
+        """Convert a note name or integer MIDI key (incl. NumPy integer) into a transposed key."""
+        if isinstance(item, (int, np.integer)) and not isinstance(item, bool):
+            return int(item) + transpose
+        return note_number(str(item).strip()) + transpose
+
+    @classmethod
+    def _parse_chord_keys(cls, chord, transpose=0):
+        """Convert a chord string ('C4+E4+G4'), int key, or sequence into sorted MIDI keys."""
+        if isinstance(chord, (int, np.integer)) and not isinstance(chord, bool):
+            return [int(chord) + transpose]
         items = chord.split("+") if isinstance(chord, str) else list(chord)
-        keys = [
-            (k if isinstance(k, int) else note_number(k.strip())) + transpose
-            for k in items
-        ]
-        return sorted(keys)
+        return sorted(cls._to_midi_key(k, transpose) for k in items)
 
     def pedal(self, start_beat, end_beat):
         """Hold sustain pedal (CC 64) down from `start_beat` to `end_beat`."""
@@ -134,6 +143,98 @@ class Track:
             note_vel = max(1, min(127, int(vel - (idx % 2) * 4)))
             self.events.append((start, dur, key, note_vel, None))
         self._cursor = span_end
+        return self
+
+    def legato_chords(self, chords, beats=4.0, at=None, vel=75, tie_common=True,
+                      overlap=0.05, pedal=False, top_lead=0):
+        """Play consecutive chords with common-tone ties and overlapping releases for bowed strings."""
+        if isinstance(chords, (str, bytes)) or (
+            isinstance(chords, (int, np.integer)) and not isinstance(chords, bool)
+        ):
+            raise ValueError("chords must be a sequence of chord specs, not a single str or int")
+        chords_seq = list(chords)
+        if not chords_seq:
+            return self
+        overlap_val = float(overlap)
+        if not math.isfinite(overlap_val) or overlap_val < 0:
+            raise ValueError(f"overlap must be a finite float >= 0, got {overlap!r}")
+
+        pos = self._end() if at is None else float(at)
+        parsed = []
+        for item in chords_seq:
+            is_timed_tuple = (
+                isinstance(item, tuple)
+                and len(item) in (2, 3)
+                and not (isinstance(item[0], (int, np.integer)) and not isinstance(item[0], bool))
+                and isinstance(item[1], (int, float, np.integer, np.floating))
+                and not isinstance(item[1], bool)
+            )
+            if is_timed_tuple:
+                chord_spec, c_beats = item[0], float(item[1])
+                c_vel = int(item[2]) if len(item) >= 3 else int(vel)
+            else:
+                chord_spec, c_beats, c_vel = item, float(beats), int(vel)
+            if not math.isfinite(c_beats) or c_beats <= 0:
+                raise ValueError(f"chord beats must be finite > 0, got {c_beats!r}")
+            keys = self._parse_chord_keys(chord_spec, self.transpose)
+            parsed.append((keys, c_beats, c_vel))
+
+        active = {}  # key -> [start_beat, dur_beats, velocity]
+        new_events = []
+        cur = pos
+        for idx, (keys, c_beats, c_vel) in enumerate(parsed):
+            key_set = set(keys)
+            # Release voices leaving before this chord with a slight overlap to avoid gaps
+            for k in list(active):
+                if tie_common and k in key_set:
+                    active[k][1] += c_beats
+                else:
+                    s0, d0, v0 = active.pop(k)
+                    new_events.append((s0, d0 + overlap_val, k, v0, None))
+            top_key = max(keys) if keys else None
+            for k in keys:
+                if k not in active:
+                    nv = max(1, min(127, c_vel + (int(top_lead) if k == top_key else 0)))
+                    active[k] = [cur, c_beats, nv]
+            if pedal:
+                ped_delay = min(overlap_val + 0.005, c_beats * 0.25) if idx > 0 else 0.0
+                ped_lift = min(0.02, c_beats * 0.1)
+                self.pedal(cur + ped_delay, cur + c_beats - ped_lift)
+            cur += c_beats
+
+        for k, (s0, d0, v0) in sorted(active.items(), key=lambda kv: (kv[1][0], kv[0])):
+            new_events.append((s0, d0, k, v0, None))
+        new_events.sort(key=lambda ev: (ev[0], ev[2]))
+        self.events.extend(new_events)
+        self._cursor = cur
+        return self
+
+    def string_run(self, notes, step=0.125, at=None, vel_start=62, vel_end=108,
+                   overlap=0.02, tail_hold=None):
+        """Play a rapid ascending/descending string run with crescendo contour and legato overlap."""
+        items = notes.split() if isinstance(notes, str) else list(notes)
+        if not items:
+            return self
+        step_val = float(step)
+        overlap_val = float(overlap)
+        last_dur = float(tail_hold) if tail_hold is not None else step_val
+        if not math.isfinite(step_val) or step_val <= 0:
+            raise ValueError(f"step must be finite > 0, got {step!r}")
+        if not math.isfinite(overlap_val) or overlap_val < 0:
+            raise ValueError(f"overlap must be finite >= 0, got {overlap!r}")
+        if not math.isfinite(last_dur) or last_dur <= 0:
+            raise ValueError(f"tail_hold must be finite > 0, got {last_dur!r}")
+        pos = self._end() if at is None else float(at)
+        n_notes = len(items)
+
+        for idx, item in enumerate(items):
+            key = self._to_midi_key(item, self.transpose)
+            t_norm = idx / max(1, n_notes - 1) if n_notes > 1 else 1.0
+            nv = max(1, min(127, int(round(vel_start + (vel_end - vel_start) * t_norm))))
+            dur = last_dur if idx == n_notes - 1 else (step_val + overlap_val)
+            self.events.append((pos + idx * step_val, dur, key, nv, None))
+
+        self._cursor = pos + (n_notes - 1) * step_val + last_dur
         return self
 
     @staticmethod
@@ -325,7 +426,7 @@ class Song:
             if self.swing and (start * 2) % 1 == 0.5:  # delay off-beat 8ths
                 s += self.swing * 0.5
             eff_beats = t._effective_beats(start, beats)
-            dur = self.beats_to_sec(eff_beats) * 0.98
+            dur = self.beats_to_sec(eff_beats) * t.gate
             ck = (key, vel, round(dur, 3), bend)
             if ck not in cache:
                 cache[ck] = preset.render(key, vel, dur, SR, tail=t.release,
@@ -358,12 +459,15 @@ class Song:
         return buf, preset.name
 
     # ------------------------------------------------------------------ audio
+    def _mix_samples_count(self):
+        length = max((t.length() * max(1.0, t.gate) for t in self.tracks), default=0.0)
+        return int(self.beats_to_sec(length) * SR) + SR * 4
+
     def render(self, path=None, trim=True):
         """Mix every track. Writes a WAV if `path` is given; always returns the
         stereo float array (normalized). trim=False keeps the full length, which
         matters when cutting exact loop points out of the result."""
-        length = max((t.length() for t in self.tracks), default=0.0)
-        n = int(self.beats_to_sec(length) * SR) + SR * 4
+        n = self._mix_samples_count()
         dry = np.zeros((n, 2), np.float32)
         wet = np.zeros((n, 2), np.float32)
         for t in self.tracks:
@@ -390,8 +494,7 @@ class Song:
         if not self.tracks:
             return []
         os.makedirs(out_dir, exist_ok=True)
-        length = max((t.length() for t in self.tracks), default=0.0)
-        n = int(self.beats_to_sec(length) * SR) + SR * 4
+        n = self._mix_samples_count()
 
         stems = []
         names = []

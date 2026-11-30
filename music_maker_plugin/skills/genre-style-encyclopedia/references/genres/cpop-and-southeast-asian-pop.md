@@ -63,7 +63,7 @@ C-pop generally follows verse-chorus form with several distinct features:
 - **Mandopop ballad**: the central form; sustained tradition from Teresa Teng to modern artists
 - **Modern C-pop dance**: K-pop and Western pop influences, often with mainland idol groups
 - **Chinese hip-hop**: separate scene; took off after *Rap of China* (2017). Higher Brothers, GAI, MC HotDog
-- **Sino-folk / "Chinese style" (中国风, *zhongguofeng*)**: pop with explicit Chinese traditional elements — *erhu*, *guzheng*, classical Chinese poetry references. Jay Chou's "Blue and White Porcelain" (青花瓷) is the iconic example. Closely related to Korea's K-trad fusion in spirit
+- **Sino-folk / "Chinese style" (中国风, *zhongguofeng*)**: pop with explicit Chinese traditional elements — *erhu*, *guzheng*, classical Chinese poetry references. Jay Chou's "Blue and White Porcelain" (青花瓷) is the iconic example. Closely related to Korea's K-trad fusion in spirit *(for authentic `Wǔshēng` modes, `Xuángōng` pivots, `Gǔzhēng/Pípá/Èrhú/Dízi/Luógǔ` idioms, and Guofeng/C-EDM sub-styles, pair with `../../../chinese-guofeng-and-traditional-orchestration/SKILL.md`)*
 - **Indie / alternative**: smaller but growing scene; Sodagreen (苏打绿, now Oaeen), Mayday (五月天), Mando-rock bands
 
 ### Composing in C-pop — practical advice

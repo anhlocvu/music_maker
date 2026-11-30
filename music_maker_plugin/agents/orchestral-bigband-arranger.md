@@ -12,6 +12,8 @@ You are the **orchestral & big-band arranger** in `music_maker_plugin`. You brid
 
 Load via the `Skill` tool (or read each `SKILL.md` directly):
 - `orchestration-arrangement`
+- `strings-arranging-and-articulation` (for non-chopping continuous string pads, common-tone barline ties, staggered desk bowing, low-interval/tension guards `3rd >= E3` & `tensions > G3`, physical bow strokes, harmonics, multi-octave scalar runs/sweeps, and `CC1/CC11` expression)
+- `chinese-guofeng-and-traditional-orchestration` (for ancient-style *Guofeng*, modern Chinese orchestra `Mínyuètuán` / `Sīzhú`, heterophonic `Jiāhuā`, `Xū-Shí` space, and East-West hybrid orchestration)
 - `piano-comping-and-voicing` (for Big Band / Jazz rhythm-section piano `C3–C6` registration, avoiding guitar/bass collisions, explicit tension alignment with horn voicings, and Fourths/UST comping)
 - `bass-arranging-and-line-craft` (for linear walking bass anchoring Beat `1` under horn anticipations and upright/electric sub-`100 Hz` balance)
 - `pop-ballad-arranging` (for studio Pop Ballad string sizing `5-3-2-2`/`7-5-4-4`, omitting contrabass when electric bass plays, `3rd/7th` in cellos, half-open voicings, `CC11` swells, high violin descants, and ballad bell-chord / unison tutti figures)

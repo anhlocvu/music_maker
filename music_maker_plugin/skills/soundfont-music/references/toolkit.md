@@ -6,7 +6,7 @@
 | `engine/sf2.py` | SoundFont 2.04 parser + sampler (memory-mapped, `sampleModes` 0/1/3, `exclusiveClass` choke); `pitch_curve`, `pitch_lfo` |
 | `engine/synth.py` | built-in oscillators: `nes_pulse6/12/25/50`, `nes_triangle`, `nes_noise`, `osc_sine`, `osc_triangle` |
 | `engine/instruments.py` | `register_font(key, path)`, `GM` / `KITS` name tables, `INSTRUMENTS` (name -> ("main", bank, program)), `load()` |
-| `engine/song.py` | `Song`, `Track`, step-string parser, pedal/strum/arpeggio, `exclusiveClass` choke, mixer + reverb, WAV/stems/MIDI/MPE/loop export |
+| `engine/song.py` | `Song`, `Track` (`gate=0.98`), step-string parser, `legato_chords`, `string_run`, pedal/strum/arpeggio, `exclusiveClass` choke, mixer + reverb, WAV/stems/MIDI/MPE/loop export |
 | `engine/midi_io.py` | `parse_midi_file`, `discover_midi_sources`, `load_midi_into_track` (notes + CC64 pedals) |
 | `engine/rpp.py` | `load_rpp(path)` reads a Reaper project into a Song |
 | `engine/harmony.py` | `parse(symbol)` (incl. polychord `D\|C7`), `chord_at`, `pitch_class`, `midi_to_name`, `plr_transform`, `negative_harmony_pcs`, `coltrane_cycle`, `barry_harris_scale`, `upper_structure_triad` |
@@ -32,7 +32,8 @@ t = song.track("lead", "piano",            # name in INSTRUMENTS, or ("font", ba
                transpose=0, cents=0,        # semitones / fine detune
                vibrato=(5.5, 30, 0.15, 0.2),# rate Hz, depth cents, delay s, fade s
                autopan=(2, 0.8),            # period beats, depth: sweeps notes L/R in tempo
-               release=0.02)                # cap the release: 0.02 = "release cut" staccato
+               release=0.02,                # cap the release: 0.02 = "release cut" staccato
+               gate=0.98)                   # duration multiplier (use >=1.0 for legato string pads)
 t.seq("C5 - E5 G5 | C6 - - - |", step=0.5, at=16, vel=100, repeat=1)
 t.rest(4)                                   # move the cursor
 t.events                                    # [(start_beat, beats, key, vel, bend)]
@@ -81,6 +82,15 @@ t.arpeggio("A3+C4+E4+G4", step=0.25, beats=4.0, pattern="updown", vel=82, hold=T
 # Đạp sustain pedal (kéo dài vang tự nhiên khi render WAV + ghi MIDI CC 64)
 t.pedal(0, 3.95)                  # đạp từ beat 0, nhả nhẹ trước beat 4
 t.pedal_steps(step=4.0, lift=0.05) # tự động đạp/nhả lại mỗi 4 beats
+
+# Continuous bowed string chords without barline gaps (common-tone ties + overlap)
+st = song.track("strings", "strings", gate=1.02)
+st.legato_chords(["C4+Eb4+G4", "C4+Eb4+Ab4", ("D4+F4+Bb4", 4.0, 84)],
+                 beats=4.0, vel=76, tie_common=True, overlap=0.05, pedal=False, top_lead=6)
+
+# Sweeping string run (crescendo velocity ramp + slight legato overlap + sustained target note)
+st.string_run("C5 D5 E5 F5 G5 A5 B5 C6", step=0.125, vel_start=62, vel_end=108,
+              overlap=0.02, tail_hold=1.0)
 ```
 
 ## Multi-Stage Pitch Bend & Vibrato-by-Bend

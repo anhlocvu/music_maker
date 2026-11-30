@@ -145,6 +145,8 @@ Do not overfill the vocal.
 
 ## Cross-references
 
+- **Advanced continuous pads, barline ties, staggered bowing, strokes & runs** → `../../../strings-arranging-and-articulation/SKILL.md`
+- **Chinese bowed & plucked strings (*Èrhú, Gāohú, Zhōnghú, Gǔzhēng, Pípá, Gǔqín*)** → `../../../chinese-guofeng-and-traditional-orchestration/SKILL.md`
 - Instrument ranges → `../orchestration/instruments-ranges-character.md`
 - Voicing and texture → `../orchestration/voicing-and-texture.md`
 - Arrangement density → `../orchestration/arrangement-density.md`

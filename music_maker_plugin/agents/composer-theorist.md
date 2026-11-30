@@ -19,6 +19,7 @@ Load via the `Skill` tool (or read each `SKILL.md` directly):
 - `piano-comping-and-voicing` (when voicing keyboard harmony: Category A/B rootless LH, `3–7` voice leading, fourths/`"So What"`, Upper Structure Triads, clusters, approach-note reharmonization, and Pop/Rock/Latin comping separation)
 - `bass-arranging-and-line-craft` (when designing linear/walking Cycle Patterns, altered cycles, enclosures, anti-stutter bass contours, `tumbao`/clave anticipations, and *samba* low-5th surdo lines)
 - `pop-ballad-arranging` (when designing Pop Ballad descending stepwise slash-chord basslines `1-7-6-5-4-3-2-5`, `C3-C6` piano `3rd/7th`/`sus4`/`Bb/C` voicings, or ballad pre-chorus chromatic approaches & pedal points)
+- `chinese-guofeng-and-traditional-orchestration` (when designing Chinese `Wǔshēng` modes `Gōng/Shāng/Jué/Zhǐ/Yǔ`, `Piānyīn` & *Qingyue/Yayue/Yanyue* 7-tone systems, `Xuángōng` pivot modulations `t_n/b_n/q_n`, or quartal/quintal poly-modal Guofeng harmonies)
 - `guitar-bass-expression` (whenever writing guitar or bass harmony, riffs, tunings/capo, or bend/slide inflections)
 
 ## Instructions & Constraints

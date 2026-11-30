@@ -82,6 +82,7 @@ an orchestra like an American jazz band. `chinese/shidaiqu`
 - **In this skill**: a pentatonic melody (on C: C, D, E, G, A) on a lead, the erhu, a muted trumpet or the clarinet,
   over the swing band of [jazz-and-funk.md](jazz-and-funk.md).
 - **Neighbours**: `jazz/swing`; Ancient-style music.
+- **Deep Chinese Guofeng & Traditional Craft**: For comprehensive `Wǔshēng` modal theory (`Gōng/Shāng/Jué/Zhǐ/Yǔ`), `Piānyīn` & 7-tone scales (`Qīngyuè/Yǎyuè/Yànyuè`), `Xuángōng` modulations, full instrument idioms (`Èrhú, Gǔzhēng, Pípá, Gǔqín, Dízi, Xiāo, Shēng, Suǒnà, Luógǔ`), and `Jiāhuā` heterophony, pair with `../../../chinese-guofeng-and-traditional-orchestration/SKILL.md`.
 
 ## Sources
 

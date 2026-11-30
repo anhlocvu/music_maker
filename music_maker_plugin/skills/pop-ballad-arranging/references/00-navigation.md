@@ -18,5 +18,7 @@ Load **only the 1–3 files** needed for the current arrangement task, always in
 - **Genre tempo/sub-style framing**: `genre-style-encyclopedia` (`references/playbooks/pop-and-ballad.md`, `references/genres/cpop-and-southeast-asian-pop.md`, `references/genres/kpop-jpop.md`)
 - **Fretboard playability & multi-point pitch bends**: `guitar-bass-expression`
 - **General orchestral/Big Band scoring**: `orchestration-arrangement`
+- **Deep continuous string pads, barline ties, bowings & sweeping runs**: `strings-arranging-and-articulation`
+- **Asian / Guofeng ballad modes & traditional Chinese instruments**: `chinese-guofeng-and-traditional-orchestration`
 - **Mix balancing, LUFS & stem QA**: `mixing-timbre-mastering`
 - **Python SoundFont realization**: `soundfont-music`

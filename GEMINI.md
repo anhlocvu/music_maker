@@ -554,3 +554,35 @@ Thu thập và trích xuất văn bản thuần (UTF-8) các tài liệu nâng c
 ### Kiểm thử sau cùng
 - Kiểm tra JSON `music_maker_plugin/plugin.json` (`1.10.0`), quét 0 rò rỉ đường dẫn `tai lieu` hoặc `Bill Dobbins` trong `music_maker_plugin/`, kiểm tra toàn bộ link tương đối giữa `SKILL.md` & `references/`, giữ nguyên 33 file `.txt` trong `tai lieu/`: **OK**.
 - `agy plugin validate --strict music_maker_plugin`: **Validation passed** (`skills 14 · agents 6 · rules 1 · hooks 0 · mcpServers 0 · sidecars 0`, 0 errors, 0 warnings).
+
+
+---
+
+## Phiên làm việc: 2026-11-30 — Phối Dàn Dây Liên Mạch / Xoạt String & Nhạc Cổ Trang Trung Hoa (v1.11.0)
+
+### Mục tiêu
+Giải quyết tận gốc lỗi AI đi hợp âm dàn dây (strings) bị ngắt quãng cuối mỗi ô nhịp thay vì giữ nốt chung và lướt mượt như MIDI mẫu, đồng thời bổ sung năng lực phối khí nhạc cổ trang / Quốc phong (*Guofeng*) và dàn nhạc truyền thống Trung Hoa thông qua 2 skill mới viết hoàn toàn bằng tiếng Anh (`strings-arranging-and-articulation`, `chinese-guofeng-and-traditional-orchestration`) dựa trên 100% tài liệu trích xuất thuần UTF-8, kết hợp TDD nâng cấp engine `soundfont-music`, `llm-prompt-optimizer`, SpecKit (`specs/008-strings-continuity-and-chinese-guofeng-skills/`) và `code-reviewer`.
+
+### Những thay đổi đã thực hiện
+
+1. **Thu thập & Trích xuất Kho Tài liệu (46 tệp `.txt` trong `tai lieu/` & mục lục `tai lieu/00_MUC_LUC_TAI_LIEU.md`)**:
+   - `tai lieu/01_strings_advanced/` (30 tệp `.txt`): Giáo trình phối khí dàn dây *RJ Miller* (`Contemporary Orchestration`), Alan Belkin (`Artistic Orchestration`, `Continuity`, `Voice Leading`, `Accompaniment, Movement & Resonance`, *Workbook*), Mimi Rabson (*Berklee Arranging Strings*), *Midwest Clinic* (Lestina, Meyer, Dackow, IU String Academy), Kyle Gordon, Native Instruments, MusicTech, Pressbooks, StringSection, Modwheel *MIDI Strings Guide*, Spitfire (*SSO*, *Albion ONE*), Vienna Symphonic Library (*Solo Strings 2*, *Appassionata I & II*), EastWest *Opus*, Garritan *GPO4*, và UVI *Orchestral Suite 2*.
+   - `tai lieu/02_nhac_co_trang_trung_quoc/` (16 tệp `.txt` PDF/Web trích xuất): Nathan Lam (*MTO 30.1 Pentatonic Xuangong Transformations*), Wei Huang (*Zhou Long's Postures*, Univ. of Miami), Danning Wu (*Ye Xiaogang's Seven Episodes for Lin'an*, *The New Voice of Yue-Fu*), Yue Zhang (*Chinese Pentatonic Scales in Impressionist Music*), HK EDB (*Listening to Chinese Music*), Singapore MOE (*Chinese Orchestra Reference Guide*), Transformance Music, Yunxiang Gao (*UCSC Pipa Dissertation*), EastWest *Quantum Leap Silk*, Sound of Dragon, Sound Atlas, LibreTexts, và 5 bài báo arXiv (`ChMusic`, `Erhu Techniques`, `Guzheng Synthesis`, `FolkDB / MusicMamba`, `GVMGen`).
+
+2. **Nâng cấp Engine & Kiểm thử TDD (`soundfont-music/scripts/toolkit/engine/song.py` & `tools/tests/test_toolkit_strings.py`)**:
+   - Chẩn đoán nguyên nhân ngắt cuối khuôn nằm ở hệ số cắt `0.98` mặc định và `pedal_steps()` nhả sớm `-0.05` beat.
+   - Bổ sung tham số `Track(..., gate=0.98)` (hỗ trợ `gate >= 1.0` cho string ngân liên tục, kiểm định `math.isfinite` & `> 0`), `Track.legato_chords(...)` (giữ nốt chung cùng cao độ MIDI xuyên khuôn nhạc, gối nhẹ các giọng chuyển dịch, khoảng pedal rời nhau tránh kẹt CC64 liên hợp âm), `Track.string_run(...)` (chuỗi chạy xoạt string tăng/giảm velocity, lướt chồng nhẹ, giữ ngân nốt đích), và `_mix_samples_count()` bảo đảm bộ đệm render không cắt cụt `gate > 1.0`.
+   - Cập nhật tài liệu API tiếng Anh tại `soundfont-music/references/toolkit.md`.
+
+3. **2 Skill Mới (`llm-prompt-optimizer` + Tiếng Anh + 100% Source-Grounded + Zero-Code Persona)**:
+   - **`music_maker_plugin/skills/strings-arranging-and-articulation/`**: `SKILL.md`, `references/00-navigation.md`, `continuous-voicing-ties-and-pads.md` (staggered desk bowing, common-tone ties, `3rd >= E3` & `tensions > G3`, tỉ lệ dàn nhạc `5-3-2-2` / `7-5-4-4` / `12–22` / `16-14-12-10-8`), `bowing-articulations-and-runs.md` (vật lý vĩ, `détaché/martelé/marcato/spiccato/collé/ricochet/portato/Viotti`, harmonics `+16c/-14c`, multi-stops, chạy ngón & nối relay `Vc -> Va -> VnI`), `midi-strings-cc1-cc11-and-realism.md` (`CC1` vs `CC11` vs `CC21`, attack offset, Performance Legato velocity zones, `CC64` cho từng thư viện/`.sf2`).
+   - **`music_maker_plugin/skills/chinese-guofeng-and-traditional-orchestration/`**: `SKILL.md`, `references/00-navigation.md`, `pentatonic-modes-xuangong-and-harmony.md` (`Gōng/Shāng/Jué/Zhǐ/Yǔ`, `Piānyīn`, `Qīngyuè/Yǎyuè/Yànyuè`, `Xuángōng T_n/t_n/b_n/q_n`, hòa âm quãng 4/5 & đa điệu thức), `chinese-instruments-idioms-and-midi.md` (`Èrhú/Gāohú/Zhōnghú/Jīnghú/Géhú`, `Gǔzhēng/Gǔqín/Pípá A2–E6/Yángqín/Ruǎn`, `Dízi/Dòngxiāo/Bāwū/Shēng/Suǒnà`, `Luógǔ` & map `.sf2`), `guofeng-and-hybrid-orchestration.md` (`Jiāhuā` heterophony, `Qǐ-Chéng-Zhuǎn-Hé`, `Sǎnbǎn`, `Xū-Shí liúbái`, 8 nhánh Guofeng & phối ghép Đông-Tây sạch dải).
+
+4. **Đấu nối Hệ sinh thái (`v1.11.0`) & Xử lý Triệt để 100% Góp ý `code-reviewer`**:
+   - Nâng phiên bản `plugin.json` lên `1.11.0`, bổ sung `THIRD_PARTY.md` mục 15–16, `rules/AGENTS.md`, `soundfont-music/SKILL.md`, `orchestration-arrangement/`, `pop-ballad-arranging/`, `genre-style-encyclopedia/`, `music-theory-harmony/`, 5 agents (`executive-producer`, `composer-theorist`, `orchestral-bigband-arranger`, `soundfont-mix-engineer`, `groove-arranger`), và `README.md`.
+   - Đã sửa toàn bộ **5 HIGH**, **7 MEDIUM**, **3 LOW** từ `code-reviewer`: tách khoảng `pedal=True` trong `legato_chords()` khỏi vùng gối overlap để CC64 luân phiên chuẩn `127/0` không làm bleed nốt cũ; sửa hướng vòng tròn quãng 5 của `Xuangong b_1` (sharpwise) & `q_1` (flatwise); chuẩn hóa tầm âm Pipa `A2–E6`; sửa ví dụ Few-Shot 2 (`D Shāng` trong `C Gōng` với `Biànzhǐ F#`/`Biàngōng B`) và đồng nhất tiêu đề mục 4 trong Few-Shot khớp `Output Format`; bỏ tên hàm/biến Python (`.chord()`, `list_presets.py`, `string_run`, `vel_start`) và từ tiếng Việt `"xoạt string"` khỏi văn bản skill tiếng Anh; sửa độ lệch harmonic quãng 3 thứ thành `+16 cents`; bỏ các ngưỡng `ms`/tần số tự suy đoán và đồng bộ đúng tỉ lệ dàn dây từ *RJ Miller* & *Garritan*.
+
+### Kiểm thử sau cùng
+- `uv run --with numpy --with scipy --with mido python -B -m unittest discover -s tools/tests -v` — xác nhận toàn bộ unit test (bao gồm 7 test cho chuỗi liên tục & runs).
+- `agy plugin validate --strict music_maker_plugin` — xác nhận đạt chuẩn (`skills 16 · agents 6 · rules 1 · hooks 0 · mcpServers 0 · sidecars 0`).
+- Kiểm tra JSON `plugin.json`, quét 0 rò rỉ đường dẫn `tai lieu`, và 0 link Markdown gãy trong toàn bộ file tạo mới/chỉnh sửa.
