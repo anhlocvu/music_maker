@@ -1,8 +1,8 @@
 # Electronic music: EDM, techno, future bass, synthwave and chiptune
 
-Read this when the request is a dance track (house, techno, trance, festival EDM), future bass, synthwave or retrowave, chiptune or NES-style game music, or any cue built from synthesizers and drum machines. These styles are made in the studio rather than played: the sound of each part, how the parts duck and echo around each other, and a loud, controlled master are as much a part of the piece as its notes. Everything here uses the `synth`, `surge` and `drum_synth` engines and the production tools in [schema.md](schema.md); for hip-hop and lo-fi beats see [beats.md](beats.md).
+Read this when the request is a dance track (house, techno, trance, festival EDM), future bass, synthwave or retrowave, chiptune or NES-style game music, or any cue built from synthesizers and drum machines. These styles are made in the studio rather than played: the sound of each part, how the parts duck and echo around each other, and a loud, controlled master are as much a part of the piece as its notes. Pair this playbook with **`edm-drop-and-section-craft`** for Intro/Instrumental design, Build-up mechanics, subgenre Drop blueprints, and the `soundfont-music` Python toolkit's `engine.synth`, `engine.fx` (`Track.duck`, `filter_sweep`, `gate_pattern`, `delay_fx`, `saturate`, `mono_below`), and `engine.edm` (`snare_roll`, `build_riser`, `pre_drop_cut`, `drop_stack`); for hip-hop and lo-fi beats see [beats.md](beats.md).
 
-Its sub-styles, house to IDM, each on the seven axes with its sources and what `review` asks there, are in [style-map-electronic.md](style-map-electronic.md).
+Its sub-styles, house to IDM, each on the seven axes with its sources and what `review` asks there, are in [style-map-electronic.md](../style-maps/style-map-electronic.md).
 
 Contents: [Brief](#brief) · [Form: breakdown, build-up, drop](#form-breakdown-build-up-drop) · [Drums](#drums) · [Production](#production) · [Techno](#techno) · [Future bass](#future-bass) · [Synthwave](#synthwave) · [Chiptune](#chiptune) · [Symptoms and causes](#symptoms-and-causes) · [Sources](#sources)
 
@@ -12,7 +12,7 @@ Contents: [Brief](#brief) · [Form: breakdown, build-up, drop](#form-breakdown-b
 
 Settle these from the request, deciding what it leaves open and saying so:
 
-- **Style and tempo.** From the Wikipedia article on each style (read 7 November 2026), Ableton's Learning Music lesson on tempo and genre (read 9 November 2026) and the sources named; take the brief's tempo when it gives one. The maps say what each range rests on ([style-map-electronic.md](style-map-electronic.md)).
+- **Style and tempo.** From the Wikipedia article on each style (read 7 November 2026), Ableton's Learning Music lesson on tempo and genre (read 9 November 2026) and the sources named; take the brief's tempo when it gives one. The maps say what each range rests on ([style-map-electronic.md](../style-maps/style-map-electronic.md)).
 
   | Style | Tempo (BPM) | Pulse | Traits |
   |---|---|---|---|
@@ -27,7 +27,7 @@ Settle these from the request, deciding what it leaves open and saying so:
 
 - **Use.** A club or DJ track opens and closes sparsely so a DJ can mix it (Wikipedia, Trance music); a game or video cue starts on the music and may loop ([game-music.md](game-music.md)).
 - **Length.** Count bars against seconds: at 128 BPM a 4/4 bar lasts 1.875 s, so 64 bars take 2 minutes.
-- **Loudness.** For a club master, `mix.loudness: "loud"` (measured here, the festival-house demo reached −9.1 LUFS); for streaming, −14, the level Spotify plays tracks at, turning louder masters down ([pop-and-ballad.md](pop-and-ballad.md)).
+- **Loudness.** For a club master, `Song.render(..., loudness="club")` (~−9 LUFS); for streaming, `loudness="streaming"` (~−14 LUFS, the level Spotify plays tracks at, turning louder masters down; [pop-and-ballad.md](pop-and-ballad.md)).
 
 ## Form: breakdown, build-up, drop
 
@@ -35,38 +35,38 @@ Dance music is phrased in groups of two bars at several levels, and new sounds e
 
 Solberg (2014) analysed how producers build the tension a drop releases and named five techniques. Each maps to a tool here:
 
-| Technique | How to write it |
+| Technique | How to write it in `soundfont-music` |
 |---|---|
-| Uplifters | a `noise` part with a `rise` note across the build, or a `synth` part on `noise_riser` (its filter opens over 8 s); `reverse_cymbal` ending exactly on the drop's downbeat |
-| The drum roll | snare or clap notes doubling in rate every two or four bars (quarters, eighths, sixteenths, then thirty-seconds in the last bar), velocity rising with them |
-| Large frequency changes | `mix.filter_sweep` high-pass on the music parts rising over the build (from about 80 Hz to 1–2 kHz), or a low-pass opening on the lead through a breakdown |
-| Removing and returning bass and kick | take kick and bass out for the breakdown and build; bring both back on the drop's downbeat |
+| Uplifters | `noise_riser` via `edm.build_riser(...)` (`svf_filter` BP sweep across the build) and `reverse_cymbal` ending right at the pre-drop breath before Beat 1 |
+| The drum roll | `edm.snare_roll(...)` doubling rate (`1/4 -> 1/8 -> 1/16 -> 1/32`), velocity ramping upward with optional pitch-rise `bend` |
+| Large frequency changes | `Track.filter_sweep(mode="hp", ...)` rising from ~80 Hz to 1–2 kHz over the build, or `mode="lp"` opening on the lead/pluck through an intro or breakdown |
+| Removing and returning bass and kick | keep kick and `sub_bass` out during the breakdown and build, run `edm.pre_drop_cut(...)` for 1–2 beats of silence before Beat 1, and bring both back via `edm.drop_stack(...)` |
 | A contrasting breakdown | chords on pads, a piano or the lead alone, no drums: the drop then arrives against something |
 
 Big room house typically has two build-ups with breaks, two drops and one or two breakdowns (Wikipedia, Big room house). An example layout for a 3-minute track at 128 BPM (96 bars): intro 16, breakdown 16, build 8, drop 16, break 8, build 8, drop 16, outro 8. A cue for video or games can shorten it to one routine: intro 8, build 8, drop 16, outro 4.
 
-The sounds for each role, on Surge XT and the built-in synth, and the fifty curated Surge XT patches are in [electronic-sounds.md](electronic-sounds.md).
+The built-in PolyBLEP EDM synths, transition FX, electronic drums, and SoundFont pairing guidance are in [electronic-sounds.md](../../../mixing-timbre-mastering/references/electronic-sounds.md).
 
 ## Drums
 
-`drum_synth` builds each hit from the circuits of the classic machines ([schema.md](schema.md)); `tune` and `decay` shape the whole kit. House and techno were made on two Roland drum machines, the TR-808 and the TR-909 (Wikipedia, House music; Techno), synthwave revives the LM-1 and the TR-808 (Merlini 2023), and trap is built on the 808 ([beats.md](beats.md)): `kit.style` `"909"` or `"808"`.
+Use either the user's `.sf2` Bank 128 electronic/808 kits (`drums_electronic` program 24, `drums_808` program 25 via `list_presets.py`) or the built-in synthesized voices (`kick_909`, `kick_808`, `snare_edm`, `clap_edm`, `hat_edm`). House and techno were made on two Roland drum machines, the TR-808 and the TR-909 (Wikipedia, House music; Techno), synthwave revives the LM-1 and the TR-808 (Merlini 2023), and trap is built on the 808 ([beats.md](beats.md)).
 
-- **Four on the floor**: kick (36) on every beat, off-beat hi-hats, a clap (39) or snare (38) on 2 and 4 (Wikipedia, House music; the "poumtchak", Zeiner-Henriksen 2010). The open hat (46) is cut by the next closed hat (42), as on the machines.
+- **Four on the floor**: kick (36) on every beat, off-beat hi-hats, a clap (39) or snare (38) on 2 and 4 (Wikipedia, House music; the "poumtchak", Zeiner-Henriksen 2010). The open hat (46) is cut by the next closed hat (42) via SF2 `exclusiveClass` choke.
 - **Half time**: the backbeat at half the felt tempo, so the snare or clap falls on beat 3 of each bar (Open Music Theory, Drumbeats); trap's hats and rolls are in [beats.md](beats.md).
-- **Synthwave**: snare on 2 and 4 with `kit.gated_ms` 250–400, the gated reverb that marks the 1980s sound (Merlini 2023 lists it among the decade's trademarks that synthwave revives); toms (41–50) for fills.
+- **Synthwave**: snare on 2 and 4 with generous hall/plate `reverb` (`0.35–0.5`, `song.room ~1.6`) and tight `release=0.25–0.4` to evoke the 1980s gated snare character (Merlini 2023); toms (41–50) for fills.
 - Velocities vary with intent, and ghost notes are quiet hits between the main ones (Dow 2010).
 
 ## Production
 
-The production tools work on a part's processed stem ([schema.md](schema.md)); `analyze` measures what they did.
+The production tools work directly on any `Track` via `engine/fx.py` (preserved across both full mixes and centered `multi_track/` stems); `analyze_audio.py` and `analysis.analyze_sections()` measure what they did.
 
-- **Pumping.** `mix.duck` `{"by": "kick", "depth_db": 6–12, "release_ms": about an eighth note}` on pads, chords and the bass makes room for each kick and gives the style its breathing (at 128 BPM an eighth note lasts 234 ms). Producers treat this as part of the groove, not only of the mix: how deep and how slow the ducking is changes where listeners feel the beat (Brøvig-Hanssen, Sandvik and Aareskjold-Drecker 2020), so set it with the drums playing.
-- **Delay.** This skill's starting values: dotted eighths (`beats: 0.75`) or eighths on plucks and leads, `ping_pong` for width, and a `highpass` around 300–500 Hz so the echoes stay out of the bass (White 2009 rolls a delay off below about 200 Hz).
-- **Sweeps.** `mix.filter_sweep` on builds and intros (above). A resonance of 0.3–0.5 makes the sweep audible as a sound of its own.
-- **Saturation.** `mix.saturate` 0.2–0.4 adds harmonics above a bass's fundamental; a partial an octave up gives a bass more presence where the ear is more sensitive (Flint 2007).
-- **Gate.** `mix.gate` with a pattern such as `"x.x.xx.x"` in sixteenths chops a pad into a trance gate.
-- **Low end.** `mix.mono_below_hz` 100–150 keeps the bass and kick in the middle: the position of frequencies below about 100 Hz cannot be heard, and a centred mono bass is more focused (Flint 2007); centred low bass also lets a vinyl record carry more bass without the needle jumping (Flint 2005).
-- **Loudness.** `mix.loudness: "loud"` rounds peaks in an oversampled soft clipper before the limiter, and a master louder than −14 LUFS keeps its true peak under −2 dBTP, as Spotify asks of loud masters ([performance-and-mix.md](performance-and-mix.md)). With 0.4.0's −1 dBTP ceiling a festival-house test track reached −9.1 LUFS at −1.2 dBTP this way, its drop the loudest section, with clipper and limiter taking at most 0.2 dB of level from any section (`mastering.limiting_db` in the report). Sound On Sound's guidance is 3–6 dB of gain reduction on loud peaks and rarely more than 6 (White 2003); `analyze` warns past 3 dB in a section, where transients can flatten: lower `target_lufs`, or lower that section's peaks with `mix.saturate` on its loudest parts (a supersaw lead's unison peaks, the kick). Ask the user to listen for the kick losing its click before pushing further.
+- **Pumping.** `Track.duck(by="drums", depth_db=8..12, release_ms=30000/bpm)` on pads, `supersaw` chords, and `sub_bass` clears room for each kick and gives the style its breathing (at 128 BPM an eighth note lasts 234 ms). Producers treat this as part of the groove, not only of the mix: how deep and how slow the ducking is changes where listeners feel the beat (Brøvig-Hanssen, Sandvik and Aareskjold-Drecker 2020), so set it with the drums playing.
+- **Delay.** `Track.delay_fx(beats=0.75, feedback=0.35, mix=0.25, ping_pong=True, hp_hz=350.0)` gives dotted-eighth stereo bounces on plucks and leads while high-passing echoes out of the bass (White 2009 rolls a delay off below about 200 Hz).
+- **Sweeps.** `Track.filter_sweep(mode="hp"|"lp"|"bp", start_beat=..., end_beat=..., start_hz=..., end_hz=..., resonance=0.3..0.5)` drives VA filter sweeps on builds and intros.
+- **Saturation.** `Track.saturate(drive=0.2..0.4)` adds harmonics above a bass's fundamental; a partial an octave up gives a bass more presence where the ear is more sensitive (Flint 2007).
+- **Gate.** `Track.gate_pattern("x.x.xx.x", step=0.25, depth=0.9)` chops a pad into a tempo-synced trance gate.
+- **Low end.** `Track.mono_below(120.0)` keeps the bass and kick centered below 100–150 Hz: the position of frequencies below about 100 Hz cannot be heard, and a centred mono bass is more focused (Flint 2007).
+- **Loudness.** `Song.render(..., loudness="club")` rounds peaks in a soft clipper before a lookahead limiter (~−9 LUFS, `ceiling_db=-1.0`), while `loudness="streaming"` targets ~−14 LUFS. Verify Build-to-Drop contrast via `analysis.analyze_sections()`.
 
 ## Techno
 
@@ -79,71 +79,67 @@ Techno came out of Detroit in the middle of the 1980s, from synth-pop, electro, 
 - **Repetition with process.** A loop of one to four bars runs for minutes while its sound moves.
   - Garcia (2005) reads the pleasure of repetitive dance music as "process pleasure": pleasure in the unfolding of its processes.
   - Smith (2021), analysing 2010s trance and house, shows how continuous processes, filter sweeps, crescendos and pitch slides, work as ornament, as orientation (they tell dancers where a section is going) and, in breakdowns, as disorientation.
-  - On the engine:
-    - `mix.filter_sweep` on the loop across a phrase or two;
-    - a delay that grows: the line doubled on a second part whose `mix.delay` has more `feedback` and a higher `send_db`, faded in with that part's `automation` (a part's delay settings hold for the whole part);
-    - a part's `automation`;
+  - In `soundfont-music`:
+    - `Track.filter_sweep(...)` on the loop across a phrase or two;
+    - a growing delay: double the line on a second track with `Track.delay_fx(beats=0.75, feedback=0.5, mix=0.35, ping_pong=True)` and fade it in via `Track.automate_gain(...)`;
+    - `Track.automate_gain(...)` across phrase ramps;
     - a new percussion layer at a phrase downbeat (Smith 2021).
-- **The rumble.** A low, swelling tail under the kick, made in the studio by sending the kick to a long reverb, low-passing it at 250–300 Hz, distorting it and ducking it by the kick so it swells between hits (Attack Magazine; MusicRadar). On the engine:
-  - a second `drum_synth` part playing the kick's notes with a long `kit.decay` (2–3);
-  - `lowpass` 200–300 Hz and `saturate` 0.3–0.5;
-  - `duck` by the main kick (`keys` [36], `depth_db` 8–12, `release_ms` about an eighth note), so it pumps between the kicks.
-- **The acid line.** Acid house's squelch comes from the TB-303 with its filter resonance raised and its cutoff lowered, and from the accents, slides and octave jumps written into its pattern (Wikipedia, Acid house); the 303 sets accent and slide for each step of its pattern (Roland 2019).
-  - Where Surge XT is installed with its full patch set, play it on a patch measured to take accents and slides as written ([surge-roles.json](surge-roles.json)): here an accent is a higher velocity, which opens the filter (by the patch's design, or with `surge.velocity_to_cutoff` 24, semitones at velocity 127), and a slide is an overlapping note (`surge.glide_ms` 60). Four patches took both (`kinsey_dulcet/basses/everybody_needs_a_303_really`, `kinsey_dulcet/bass/acid_funk_bass`, `luna/basses/basic_acid`, `luna/basses/sk_acid`; the last two measured 17 cents flat on a note alone), five accents only. Each was measured on its own notes: a note that slides in keeps the velocity of the note the slide starts from (Surge XT's legato does not take the new one), so an accent falls on a note that attacks, and `review` names slid notes it cannot accent. That an accent is a velocity opening the filter is this skill's reading, not a description of the 303's circuit.
-  - The built-in `acid_bass` (a sawtooth through a resonant 24 dB low-pass swept by its envelope, velocity opening it) is the fallback.
-  - Write sixteenths with rests, octave jumps, a few accents and slides.
-  - Turn the cutoff over a section with `filter_sweep`.
+- **The rumble.** A low, swelling tail under the kick, made in the studio by sending the kick to a long reverb, low-passing it at 250–300 Hz, distorting it and ducking it by the kick so it swells between hits (Attack Magazine; MusicRadar). In `soundfont-music`:
+  - duplicate the kick notes onto a rumble layer (`kick_808` or `.sf2` kick with `reverb=0.8`, `song.room >= 1.8`);
+  - `Track.filter("lp", cutoff_hz=250.0)` and `Track.saturate(0.35)`;
+  - `Track.duck(by="drums", depth_db=10.0)` so it pumps cleanly between the main kicks.
+- **The acid line.** Acid house's squelch comes from the TB-303 with its filter resonance raised and its cutoff lowered, and from the accents, slides and octave jumps written into its pattern (Wikipedia, Acid house; Roland 2019).
+  - Use the built-in `acid_bass` (PolyBLEP sawtooth through resonant LP envelope where higher velocity opens the filter) or a verified `.sf2` synth-bass preset.
+  - Write sixteenths with rests, octave jumps, accents (`@120`), and slides (`C3>C4`), and turn the cutoff over a section with `Track.filter_sweep(...)`.
 - **Chords and stabs.**
-  - Dub techno sets sparse chords in heavy delay and reverb (Wikipedia, Dub techno): a chord on an off-beat with a dotted-eighth delay (`mix.delay` `beats: 0.75`, feedback 0.4–0.6, this skill's starting values).
-  - Pads under breakdowns: a Surge pad chosen for the part (`studio.py sounds --role pad --seed <piece seed>`, then `audition`), or the built-in `warm_pad`.
+  - Dub techno sets sparse chords in heavy delay and reverb: a chord on an off-beat with `Track.delay_fx(beats=0.75, feedback=0.5, ping_pong=True, hp_hz=350.0)`.
+  - Pads under breakdowns: `.sf2` warm pad (`list_presets.py`) or `supersaw` filtered gently via `Track.filter("lp", 1800.0)`.
 - **Polymeter.** A sequence of three or five sixteenths looped against the 4/4 bar shifts its accents bar by bar and returns after three or five bars.
 - **Arrangement.**
   - Sparse openings and closings for DJ mixing (Use, above).
   - Parts enter and leave at phrase downbeats (Smith 2021).
 - **The mix.**
-  - The kick and the rumble own the low end, with `mono_below_hz` 100–150.
-  - The bass ducked by the kick.
-  - `loudness: "loud"` for a club master, −14 for streaming (Brief, above).
+  - Keep kick, `sub_bass`, and rumble centered via `Track.mono_below(120.0)`.
+  - Duck bass and pads by the kick via `Track.duck(...)`.
+  - Use `Song.render(..., loudness="club")` for club masters or `loudness="streaming"` for −14 LUFS (Brief, above).
 
 ## Future bass
 
-Future bass draws on dubstep and on EDM trap, with warmer rhythms, in 4/4 at 130–175 BPM. Its sounds wobble under automation or an LFO on a filter's cutoff or the amplitude, and it uses risers, arpeggiated chords, vocal chops and vocoders (Wikipedia, Future bass). On the engine: chords on a Surge chords patch (`studio.py sounds --role chords --seed <piece seed>`) or the built-in `future_bass_chord`, ducked by the kick (Pumping, above); an LFO on pitch or cutoff for the wobble; short notes on `vocal_ah` with a dotted-eighth delay where a vocal chop would go.
+Future bass draws on dubstep and on EDM trap, with warmer rhythms, in 4/4 at 130–175 BPM (145–160 BPM typical). Its sounds wobble under automation or an LFO on a filter's cutoff or the amplitude, and it uses risers, arpeggiated chords, vocal chops and vocoders (Wikipedia, Future bass). In `soundfont-music`: use `future_bass_chord` (or layered `supersaw`), high-passed above `200 Hz` and ducked hard by kick and snare (`Track.duck(...)`), paired with mono `sub_bass`/`bass_808` and `noise_riser` + `edm.snare_roll(...)` builds.
 
 ## Synthwave
 
-Synthwave revives the sound of 1980s film scores and pop. Merlini (2023) traces it to the synthesizer soundtracks of late-1970s and 1980s film composers, and names its style flags: the arpeggiated, fat bass line of early-1980s polysynths, the Linn LM-1 and TR-808 drum machines, and gated reverb snares, mixed with the thicker sound of present-day EDM. Its usual means here:
+Synthwave revives the sound of 1980s film scores and pop (Merlini 2023):
 
-- 80–118 BPM, upbeat tracks 128–140 (Wikipedia, Synthwave); the snare with a gated room (`kit.gated_ms` 250–400);
-- an octave bass on `synthwave_bass` or a Surge bass (`studio.py sounds --role bass`) in driving eighths or sixteenths;
-- string-machine pads (a Surge one: `sounds --role pad --name string`; or `pwm_strings` with `effects` `chorus`), arpeggios on a pluck with a delay (`sounds --role pluck`, or `pluck`), a lead from `sounds --role lead`, `supersaw_lead`, or a square with `glide_ms` and a delayed vibrato. Give each query the piece's `--seed` and audition two to four on the part ([sound-selection.md](sound-selection.md));
-- four-chord loops such as i–VI–III–VII, the singer/songwriter schema read in its relative minor (Open Music Theory, Four-Chord Schemas);
-- this skill's starting point for reverb: on the snare and the lead (`reverb_db`, the plate), less on the bass.
+- 80–118 BPM, upbeat tracks 128–140 (Wikipedia, Synthwave);
+- driving 8th/16th octave bass on `reese_bass` / `edm_pluck` (low-passed) or verified `.sf2` synthbass;
+- string-machine pads (`.sf2` `synthstrings` / `warmpad`), arpeggios on `edm_pluck` with `Track.delay_fx(...)`, and `supersaw_lead` with `vibrato` and glide (`B4>E5`);
+- four-chord loops such as i–VI–III–VII, the singer/songwriter schema read in its relative minor (Open Music Theory, Four-Chord Schemas).
 
 ## Chiptune
 
-The NES's sound chip has five monophonic channels: two pulse waves, a triangle, a noise channel and a sample channel (DMC). Composers worked within them (Collins 2007; Cook 2023), and the style keeps their limits:
+The NES's sound chip has five monophonic channels: two pulse waves, a triangle, a noise channel and a sample channel (Collins 2007; Cook 2023), mapped directly to the toolkit's built-in chip voices:
 
-- **Pulses** (`chip_pulse12`, `chip_pulse25`, `chip_square`) carry melody and harmony. Their duty cycles of 12.5, 25 and 50% give three timbres (75% sounds like 25%): the narrower, the thinner and sharper. Changing duty between sections varies the timbre.
-- **The triangle** (`chip_triangle`, stepped through 16 levels like the chip) plays the bass, an octave below a pulse at the same setting. It has no volume or timbre control on the chip, so give it constant velocities.
-- **Noise** (`chip_noise`) plays the drums: its note sets the colour, low notes a thud, around C5 a snare, C7 and above hats. Keep hits short.
-- **Chords** come from arpeggiation, one channel stepping through the chord's notes: write the chord on `chip_arp`, which cycles at 60 Hz as a tracker does once per frame; a slower `arpeggio` `rate_beats` (0.125 or 0.0625) turns it into an audible figure.
-- **Echo and depth**: the same line in the second pulse, an eighth or sixteenth late and softer; or a one-channel echo, each note repeated softer before the next (Cook 2023, after Hopkins 2015).
-- **Vibrato** on long lead notes (`lfo` `to_pitch_cents` 15–30 with a `delay`), and the pitch bends of the `bend` field.
+- **Pulses** (`nes_pulse12`, `nes_pulse25`, `nes_pulse50`, `nes_pulse6`) carry melody and harmony (12.5%, 25%, 50%, 6.25% duty cycles).
+- **The triangle** (`nes_triangle`, 16-step staircase) plays the bass with steady velocities.
+- **Noise** (`nes_noise`) plays crisp chip drums.
+- **Chords** come from rapid arpeggiation (`Track.arpeggio(..., step=0.0625..0.125)`).
+- **Echo and depth**: copy the line onto the second pulse an eighth or sixteenth late and softer (Cook 2023, after Hopkins 2015).
 
-Keep to one note at a time per part, except for `chip_arp` chords, and to four or five parts. Mix it dry: no `reverb_db`, little width, `mix.chain` `"bus"` with `dynamics: "glue"`. Loops are central to game music of the era ([game-music.md](game-music.md)): Collins (2007) reads the short, repeated loops of 8-bit scores as a composer's choice as much as a technical necessity.
+Keep to one note at a time per part and four or five parts, dry (`reverb=0.0..0.05`, `room=0.2`).
 
 ## Symptoms and causes
 
-Sources for the table: Solberg (2014) for the drop, Flint (2007) and Senior (2010) for the low end, Brøvig-Hanssen et al. (2020) for pumping, Senior (2018) and Israels ([anime-opening.md](anime-opening.md)) for a buried lead; parameter values are starting points.
+Sources for the table: Solberg (2014) for the drop, Flint (2007) and Senior (2010) for the low end, Brøvig-Hanssen et al. (2020) for pumping, Senior (2018) and `edm-drop-and-section-craft` for drop contrast; parameter values are starting points.
 
 | Symptom | Likely causes | What to check or change |
 |---|---|---|
-| The drop does not hit | the build kept the kick and bass, or the drop has no more parts or register than the breakdown | remove kick and bass in the build, bring both back on the downbeat, a riser or reverse cymbal into it |
-| Muddy low end | the bass and the pads overlap below 150 Hz, the pads are not ducked, wide low frequencies | `mix.duck` on pads and bass, `mix.highpass` on pads, `mono_below_hz` |
-| No pumping | ducking too shallow or too fast | `depth_db` 8–12, `release_ms` near an eighth note |
-| The lead disappears in the drop | supersaw chords on the same octave as the lead, too much reverb | move the chords below the lead, cut the lead's reverb, read `lead_minus_accompaniment` in `analyze` |
-| Harsh highs | a bright lead with resonance, open hats too loud, too much saturation | the lead's `cutoff_hz` or `resonance`, the hat level |
-| Chiptune sounds like a synth demo | chords held as chords, reverb, many parts, too much velocity variation | `chip_arp`, a dry mix, four parts, steady velocities |
+| The drop does not hit | the build kept the kick and bass, or had no pre-drop breath / register lift | strip kick and sub in the build, run `edm.pre_drop_cut(...)` (`1–2` beats), sweep HPF upward (`Track.filter_sweep`), enter via `edm.drop_stack(...)` |
+| Muddy low end | bass and wide chords overlap below 150–200 Hz, pads are not ducked, wide low frequencies | `Track.duck(...)` on chords/sub, `Track.filter("hp", 200)` on chords, `Track.mono_below(120)` on bass |
+| No pumping | ducking too shallow or too slow/fast | `depth_db=8..12`, `release_ms=30000/bpm` (near an eighth note) |
+| The lead disappears in the drop | supersaw chords in the same octave as the lead, too much reverb | shift chords below lead (`C4–C5` vs lead `>= C5`), trim lead `reverb`, check `lead_minus_accompaniment_db` via `analyze_audio.py` |
+| Harsh highs | bright lead with high resonance, open hats too loud, excessive saturation | lower `Track.filter("lp", ...)` or `resonance`, pull back hat volume / `saturate` drive |
+| Chiptune sounds like a synth demo | block chords, heavy reverb, too many parts | use `nes_pulse12/25/50` + `nes_triangle` + `nes_noise`, `Track.arpeggio`, dry `reverb=0.0` |
 
 ## Sources
 

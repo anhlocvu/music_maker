@@ -100,6 +100,11 @@ def resolve(name):
     """Instrument name or (font key, bank, program) tuple -> (font key, bank, program)."""
     if isinstance(name, tuple):
         return name
+    if isinstance(name, str) and name in SYNTHS:
+        syn = SYNTHS[name]
+        if getattr(syn, "is_drum", False):
+            return ("synth", 128, 0)
+        return ("synth", 0, 80)
     return INSTRUMENTS.get(name, ("synth", 0, 80))
 
 

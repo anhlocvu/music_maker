@@ -2,9 +2,9 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "music-maker-plugin",
   "displayName": "Music Maker (SoundFont Producer Studio)",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "logo": "assets/logo.svg",
-  "description": "Full-stack AI music producer plugin for composing, arranging, mixing, and ear-auditing instrumental music and beats with SoundFonts (.sf2), covering advanced Strings arranging & runs (non-chopping common-tone ties, staggered bowing, gate>=1.0, CC1/CC11 swells, detache/martele/marcato/spiccato/ricochet, multi-octave scalar runs & sweeps), Chinese ancient-style (Guofeng) & traditional orchestration (Wusheng modes, Pianyin & Qisheng scales, Xuangong modulations, Erhu/Guzheng/Pipa/Guqin/Dizi/Xiao/Sheng/Suona/Luogu, heterophonic jiahua & Xu-Shi space), advanced Piano comping & voicing, Bass arranging & low-end craft, Pop Ballad craft, melody harmonization & reharmonization, advanced harmony (Neo-Riemannian PLR, Negative Harmony, Lendvai, LCC, CMCR, Barry Harris, Coltrane cycles), counterpoint/fugue/post-tonal, symphonic & Big-Band orchestration, drum/groove architecture, guitar/bass MPE expression, aligned multi-track WAV stems, and multi-duration audio listening QA.",
+  "description": "Full-stack AI music producer plugin for composing, arranging, mixing, and ear-auditing instrumental music and beats with SoundFonts (.sf2) and anti-aliased EDM synths, covering EDM Drop engineering & Intro/Instrumental section craft (PolyBLEP 7-voice SuperSaw, sub/Reese/acid/wobble/808 basses, risers/downlifters/impacts, TPT VA filter sweeps, kick-triggered sidechain ducking, trance gating, BPM ping-pong delay, mono sub-bass, club/streaming loudness mastering, and 4-8 bar textural rotation), advanced Strings arranging & runs, Chinese Guofeng & traditional orchestration, Piano comping, Bass craft, Pop Ballad craft, melody harmonization, advanced harmony, counterpoint/fugue/post-tonal, symphonic & Big-Band orchestration, drum/groove architecture, guitar/bass MPE expression, aligned multi-track WAV stems, and multi-duration audio listening QA.",
   "category": "Music & Audio Production",
   "keywords": [
     "music",
@@ -41,6 +41,13 @@
     "mixing",
     "multi-track",
     "stems",
+    "edm",
+    "drop",
+    "build-up",
+    "intro",
+    "supersaw",
+    "sidechain",
+    "filter-sweep",
     "pedal"
   ],
   "suggestedPrompts": [

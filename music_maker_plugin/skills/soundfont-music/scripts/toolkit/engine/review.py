@@ -3,13 +3,21 @@ from collections import defaultdict
 import itertools
 import math
 
-from . import harmony as harm, instruments
+from . import harmony as harm, instruments, synth
 from .voicing import LOW_INTERVAL_LIMITS
 
 
 def _is_drum(track):
     _, bank, _ = instruments.resolve(track.instrument)
     return bank >= 127 or "drum" in track.name.lower()
+
+
+def _is_unpitched(track):
+    if _is_drum(track):
+        return True
+    if isinstance(track.instrument, str) and track.instrument in synth.SYNTHS:
+        return bool(getattr(synth.SYNTHS[track.instrument], "is_unpitched", False))
+    return False
 
 
 def _where(beat, bpb=4.0):
@@ -21,7 +29,7 @@ def _where(beat, bpb=4.0):
 def _active_events(song):
     pitched = []
     for tr in song.tracks:
-        if _is_drum(tr):
+        if _is_unpitched(tr):
             continue
         for start, dur, key, vel, _ in tr.events:
             pitched.append((tr.name, float(start), float(start + dur), int(key), int(vel)))
@@ -32,7 +40,7 @@ def symbolic_metrics(song, prompted_tracks=None, bpb=4.0, steps_per_bar=16):
     """Compute GTR-CTRL symbolic metrics: PCE, GC, PIP, and UIP."""
     pc_weights = [0.0] * 12
     for tr in song.tracks:
-        if _is_drum(tr):
+        if _is_unpitched(tr):
             continue
         for _start, dur, key, _vel, _bend in tr.events:
             pc_weights[int(key) % 12] += max(0.01, float(dur))
@@ -114,7 +122,7 @@ def _instrument_family(track):
     return "other"
 
 
-def review_song(song, harmony=None, allow_parallels=True, bpb=4.0, prompted_tracks=None, scale=None):
+def review_song(song, harmony=None, allow_parallels=True, bpb=4.0, prompted_tracks=None, scale=None, drop_beats=None):
     """Audit a Song's written notes and return structured musical review findings."""
     pitched = _active_events(song)
     families = {tr.name: _instrument_family(tr) for tr in song.tracks}
@@ -203,7 +211,7 @@ def review_song(song, harmony=None, allow_parallels=True, bpb=4.0, prompted_trac
     sorted_h_bends = sorted(harmony, key=lambda x: x[0]) if harmony else None
     if scale_pcs is not None or sorted_h_bends is not None:
         for tr in song.tracks:
-            if _is_drum(tr):
+            if _is_unpitched(tr):
                 continue
             for s, _dur, k, _vel, bend in tr.events:
                 peak = _bend_peak_semis(bend)
@@ -223,6 +231,24 @@ def review_song(song, harmony=None, allow_parallels=True, bpb=4.0, prompted_trac
                         "semis": round(peak, 2),
                     })
 
+    # Optional EDM drop contrast check: flag kick/sub active right up to drop_beat without relief
+    unrelieved_buildup_lows = []
+    if drop_beats:
+        low_tracks = [
+            tr for tr in song.tracks
+            if _is_drum(tr) or any(w in (tr.name + " " + str(tr.instrument)).lower() for w in ("sub", "bass", "kick"))
+        ]
+        for db in drop_beats:
+            d_beat = float(db)
+            win_start = max(0.0, d_beat - 1.0)
+            for tr in low_tracks:
+                for st, dur, key, _vel, _bend in tr.events:
+                    if _is_drum(tr) and key not in (35, 36):
+                        continue
+                    if st < d_beat - 1e-4 and (st + dur) > win_start + 1e-4:
+                        unrelieved_buildup_lows.append({"at": _where(d_beat, bpb), "track": tr.name, "event_beat": round(st, 3)})
+                        break
+
     lengths = {tr.name: round(tr.length(), 3) for tr in song.tracks}
     metrics = symbolic_metrics(song, prompted_tracks=prompted_tracks, bpb=bpb)
     return {
@@ -236,6 +262,7 @@ def review_song(song, harmony=None, allow_parallels=True, bpb=4.0, prompted_trac
         "out_of_scale_bends": out_of_scale_bends[:30],
         "parallels": parallels[:30],
         "static_loops": static_loops,
+        "unrelieved_buildup_lows": unrelieved_buildup_lows,
     }
 
 
@@ -248,7 +275,7 @@ def format_review(report):
             f"- metrics: PCE={m['pitch_class_entropy']:.3f} (norm={m['pce_norm']:.3f}) | "
             f"GC={m['groove_consistency']:.3f} | PIP={m['pip']:.3f} | UIP={m['uip']:.3f}"
         )
-    for key in ("low_intervals", "vertical_rubs", "register_clumps", "outside_chord", "out_of_scale_bends", "parallels", "static_loops"):
+    for key in ("low_intervals", "vertical_rubs", "register_clumps", "outside_chord", "out_of_scale_bends", "parallels", "static_loops", "unrelieved_buildup_lows"):
         items = report.get(key, [])
         lines.append(f"- {key}: {len(items)}")
         for it in items[:8]:

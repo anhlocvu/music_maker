@@ -389,3 +389,4 @@ The final chorus should feel "more" than earlier choruses. Methods:
 - Genre-specific form conventions → `genres/pop-rock.md`, `genres/hip-hop-rnb.md`, `genres/electronic-edm.md`, `genres/kpop-jpop.md`, etc.
 - Form templates for quick reference → `assets/form-templates.md`
 - Production-side form decisions → `production-aware/energy-and-dynamics.md`
+- Deep Intro archetypes, non-vocal Instrumental-break rotation & EDM Drop blueprints → `edm-drop-and-section-craft`

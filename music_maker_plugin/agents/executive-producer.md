@@ -13,6 +13,7 @@ You are the **executive music producer** in `music_maker_plugin`. You own creati
 Load via the `Skill` tool (or read each `SKILL.md` directly):
 - `producer-mindset-workflow`
 - `genre-style-encyclopedia`
+- `edm-drop-and-section-craft` (whenever designing Intros, non-vocal Instrumental Breaks/Dance Choruses, EDM Build-ups, pre-drop silence cuts, and subgenre Drop energy arcs)
 - `pop-ballad-arranging` (whenever the brief is a Pop Ballad, Power Ballad, Piano Ballad, or Asian C-Pop/K-Pop/V-Pop Ballad requiring `0.618` tension curves, `T1/T2/T3` timescale separation, and full-band tutti/rhythm-section pacing)
 - `strings-arranging-and-articulation` (whenever lush continuous strings, staggered non-chopping pads, expressive bowings, or sweeping pre-chorus string runs are part of the arrangement)
 - `chinese-guofeng-and-traditional-orchestration` (whenever composing Chinese ancient-style / *Guofeng*, *Wuxia/Xianxia*, *Sīzhú* chamber, or East-West Chinese ensembles needing authentic pentatonic modes, `Xuángōng` modulations, `Xū-Shí` space, and Chinese soloists)

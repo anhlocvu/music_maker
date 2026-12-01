@@ -363,3 +363,33 @@ def slice_wav_segments(wav_path, out_dir, windows=None, auto_profile=False, bpm=
         "channels": int(ch),
         "segments": segments,
     }
+
+
+def analyze_sections(path_or_array, sections, sr=44100):
+    """Measure LUFS, crest, and sub-120 Hz L/R correlation per `{name: (start_s, end_s)}` section."""
+    from . import fx
+
+    if isinstance(path_or_array, (str, Path)):
+        arr, sr = _read_wav(path_or_array)
+    else:
+        arr = np.asarray(path_or_array, dtype=np.float64)
+        if arr.ndim == 1:
+            arr = np.stack([arr, arr], axis=1)
+
+    report = {}
+    for name, bounds in sections.items():
+        s0, s1 = float(bounds[0]), float(bounds[1])
+        i0 = max(0, int(round(s0 * sr)))
+        i1 = min(len(arr), int(round(s1 * sr)))
+        if i1 <= i0 + 16:
+            report[name] = {"k_weighted_lufs": -120.0, "crest_db": 0.0, "sub_120hz_corr": 1.0}
+            continue
+        seg = arr[i0:i1]
+        metrics = analyze_wav(seg, sr=sr)
+        sub = fx.svf_filter(seg.astype(np.float32), sr, mode="lp", cutoff_hz=120.0, resonance=0.293)
+        l, r = sub[:, 0].astype(np.float64), sub[:, 1].astype(np.float64)
+        denom = float(np.sqrt(np.sum(l ** 2) * np.sum(r ** 2)))
+        sub_corr = round(float(np.sum(l * r) / denom), 4) if denom > 1e-12 else 1.0
+        metrics["sub_120hz_corr"] = sub_corr
+        report[name] = metrics
+    return report

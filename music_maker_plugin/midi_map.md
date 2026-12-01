@@ -15,10 +15,10 @@
 | 7 | `ballad song template` | Folder | 11 | 60.0 BPM (4/4) | `L3466-L3913` |
 | 8 | `drum fill template1` | Folder | 4 | 120.0 BPM (4/4) | `L3915-L3953` |
 | 9 | `gian khong li gio` | Folder | 2 | 80.0 BPM (4/4) | `L3955-L4053` |
-| 10 | `hoa va vay` | Folder | 12 | 62.5 BPM (4/4) | `L4055-L4297` |
-| 11 | `my_ballad_beat` | Folder | 7 | 70.0 BPM (4/4) | `L4299-L4598` |
-| 12 | `rock template` | Folder | 1 | 138.0 BPM (4/4) | `L4600-L5351` |
-| 13 | `solo guitar template 1` | Folder | 5 | 68.0 BPM (4/4) | `L5353-L5443` |
+| 10 | `hoa va vay` | Folder | 12 | 62.5 BPM (4/4) | `L4055-L4299` |
+| 11 | `my_ballad_beat` | Folder | 7 | 70.0 BPM (4/4) | `L4301-L4600` |
+| 12 | `rock template` | Folder | 1 | 138.0 BPM (4/4) | `L4602-L5353` |
+| 13 | `solo guitar template 1` | Folder | 5 | 68.0 BPM (4/4) | `L5355-L5445` |
 
 ## 2. Instrument & Track Lookup
 
@@ -39,33 +39,33 @@
 | Drums / Percussion | `drum fill template1` | `fill_2.mid` | `BassMidiVsti` (`piano`) | notes=13, vel=66..106, rolled=1 | `L3930-L3937` |
 | Drums / Percussion | `drum fill template1` | `fill_3.mid` | `BassMidiVsti` (`piano`) | notes=20, vel=66..116, rolled=2 | `L3938-L3946` |
 | Drums / Percussion | `drum fill template1` | `fill_4.mid` | `BassMidiVsti` (`piano`) | notes=27, vel=26..106 | `L3947-L3953` |
-| Drums / Percussion | `hoa va vay` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=235, vel=5..119 | `L4107-L4132` |
-| Drums / Percussion | `my_ballad_beat` | `drum.mid` | `drum` (`piano`) | notes=833, vel=13..126 | `L4381-L4415` |
-| Drums / Percussion | `rock template` | `song.mid` | `E` (`drums`) | notes=2454, vel=20..127 | `L4611-L5351` |
-| Drums / Percussion | `solo guitar template 1` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=204, vel=32..116 | `L5376-L5392` |
+| Drums / Percussion | `hoa va vay` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=235, vel=5..119 | `L4109-L4134` |
+| Drums / Percussion | `my_ballad_beat` | `drum.mid` | `drum` (`piano`) | notes=833, vel=13..126 | `L4383-L4417` |
+| Drums / Percussion | `rock template` | `song.mid` | `E` (`drums`) | notes=2454, vel=20..127 | `L4613-L5353` |
+| Drums / Percussion | `solo guitar template 1` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=204, vel=32..116 | `L5378-L5394` |
 | Bass | `Dare to Be Stupid-synth wave template` | `song.mid` | `SynBass1` (`synthbass`) | notes=729, vel=75..106 | `L324-L1288` |
 | Bass | `Dreams-disco template` | `Dreams.mid` | `SYN BASS 1` (`synthbass`) | notes=648, vel=104..125 | `L1450-L2183` |
 | Bass | `Have a Nice Day-jazz template` | `song.mid` | `Track_15` (`acousticbass`) | notes=499, vel=40..110 | `L2192-L3156` |
 | Bass | `Michael_Jackson disco` | `bass-Synth Bass 1.mid` | `bass-Synth Bass 1` (`piano`) | notes=316, vel=73..103 | `L3241-L3289` |
 | Bass | `ballad song template` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=386, vel=32..101, bent=19 | `L3516-L3571` |
-| Bass | `hoa va vay` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=97, vel=65..103, bent=6 | `L4072-L4094` |
-| Bass | `my_ballad_beat` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=206, vel=42..98, bent=14 | `L4339-L4380` |
-| Bass | `rock template` | `song.mid` | `T` (`pickbass`) | notes=435, vel=32..95, bent=371 | `L4611-L5351` |
-| Bass | `solo guitar template 1` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=62, vel=58..99, bent=4 | `L5360-L5375` |
+| Bass | `hoa va vay` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=97, vel=65..103, bent=6 | `L4074-L4096` |
+| Bass | `my_ballad_beat` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=206, vel=42..98, bent=14 | `L4341-L4382` |
+| Bass | `rock template` | `song.mid` | `T` (`pickbass`) | notes=435, vel=32..95, bent=371 | `L4613-L5353` |
+| Bass | `solo guitar template 1` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=62, vel=58..99, bent=4 | `L5362-L5377` |
 | Guitar / Plucked | `Dare to Be Stupid-synth wave template` | `song.mid` | `GtrOverdrv` (`odguitar`) | notes=1149, vel=54..102 | `L324-L1288` |
 | Guitar / Plucked | `Dare to Be Stupid-synth wave template` | `song.mid` | `GtrSteel` (`steelguitar`) | notes=48, vel=110..110 | `L324-L1288` |
 | Guitar / Plucked | `Michael_Jackson disco` | `guitar funky.mid` | `guitar funky` (`piano`) | notes=229, vel=40..97 | `L3387-L3398` |
 | Guitar / Plucked | `ballad song template` | `guitar lead-Overdrive Guitar.mid` | `guitar lead-Overdrive Guitar` (`piano`) | notes=146, vel=59..97, pedal=1, bent=37, rolled=13 | `L3641-L3667` |
 | Guitar / Plucked | `ballad song template` | `guitar_acoustic-Steel String Guitar.mid` | `guitar_acoustic-Steel String Guitar` (`piano`) | notes=920, vel=9..97, pedal=80 | `L3668-L3720` |
-| Guitar / Plucked | `hoa va vay` | `guitar lead-Overdrive Guitar.mid` | `guitar lead-Overdrive Guitar` (`piano`) | notes=17, vel=87..101, bent=11 | `L4167-L4177` |
-| Guitar / Plucked | `hoa va vay` | `guitar-Steel Guitar.mid` | `guitar-Steel Guitar` (`piano`) | notes=199, vel=38..95, pedal=29 | `L4178-L4195` |
-| Guitar / Plucked | `my_ballad_beat` | `acoustic_guitar-Steel Guitar.mid` | `acoustic_guitar-Steel Guitar` (`piano`) | notes=339, vel=32..96, pedal=34 | `L4306-L4338` |
-| Guitar / Plucked | `my_ballad_beat` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=106, vel=53..100, bent=29, rolled=12 | `L4416-L4431` |
-| Guitar / Plucked | `rock template` | `song.mid` | `I` (`distguitar`) | notes=879, vel=19..118, bent=274, rolled=165 | `L4611-L5351` |
-| Guitar / Plucked | `rock template` | `song.mid` | `E` (`odguitar`) | notes=189, vel=32..127, bent=89, rolled=5 | `L4611-L5351` |
-| Guitar / Plucked | `rock template` | `song.mid` | `V` (`odguitar`) | notes=295, vel=79..116 | `L4611-L5351` |
-| Guitar / Plucked | `rock template` | `song.mid` | `E` (`mutedguitar`) | notes=324, vel=40..118 | `L4611-L5351` |
-| Guitar / Plucked | `solo guitar template 1` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=71, vel=62..103, bent=24 | `L5393-L5410` |
+| Guitar / Plucked | `hoa va vay` | `guitar lead-Overdrive Guitar.mid` | `guitar lead-Overdrive Guitar` (`piano`) | notes=17, vel=87..101, bent=11 | `L4169-L4179` |
+| Guitar / Plucked | `hoa va vay` | `guitar-Steel Guitar.mid` | `guitar-Steel Guitar` (`piano`) | notes=199, vel=38..95, pedal=29 | `L4180-L4197` |
+| Guitar / Plucked | `my_ballad_beat` | `acoustic_guitar-Steel Guitar.mid` | `acoustic_guitar-Steel Guitar` (`piano`) | notes=339, vel=32..96, pedal=34 | `L4308-L4340` |
+| Guitar / Plucked | `my_ballad_beat` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=106, vel=53..100, bent=29, rolled=12 | `L4418-L4433` |
+| Guitar / Plucked | `rock template` | `song.mid` | `I` (`distguitar`) | notes=879, vel=19..118, bent=274, rolled=165 | `L4613-L5353` |
+| Guitar / Plucked | `rock template` | `song.mid` | `E` (`odguitar`) | notes=189, vel=32..127, bent=89, rolled=5 | `L4613-L5353` |
+| Guitar / Plucked | `rock template` | `song.mid` | `V` (`odguitar`) | notes=295, vel=79..116 | `L4613-L5353` |
+| Guitar / Plucked | `rock template` | `song.mid` | `E` (`mutedguitar`) | notes=324, vel=40..118 | `L4613-L5353` |
+| Guitar / Plucked | `solo guitar template 1` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=71, vel=62..103, bent=24 | `L5395-L5412` |
 | Strings / Pad | `Dare to Be Stupid-synth wave template` | `song.mid` | `ChoirAahs` (`choir`) | notes=350, vel=114..114 | `L324-L1288` |
 | Strings / Pad | `Dare to Be Stupid-synth wave template` | `song.mid` | `OrchHit` (`orchhit`) | notes=5, vel=91..91 | `L324-L1288` |
 | Strings / Pad | `Dreams-disco template` | `Dreams.mid` | `TREMOLOSTR` (`tremolostrings`) | notes=184, vel=65..65 | `L1450-L2183` |
@@ -73,12 +73,12 @@
 | Strings / Pad | `ballad song template` | `pad-Warm Pad.mid` | `pad-Warm Pad` (`piano`) | notes=13, vel=37..90, pedal=4 | `L3721-L3731` |
 | Strings / Pad | `ballad song template` | `string cord-Strings snail.mid` | `string cord-Strings snail` (`piano`) | notes=849, vel=41..111, pedal=72 | `L3816-L3871` |
 | Strings / Pad | `ballad song template` | `string solo-Strings snail.mid` | `string solo-Strings snail` (`piano`) | notes=132, vel=51..101, pedal=1 | `L3872-L3913` |
-| Strings / Pad | `hoa va vay` | `string solo-Strings snail.mid` | `string solo-Strings snail` (`piano`) | notes=76, vel=68..106 | `L4230-L4254` |
-| Strings / Pad | `hoa va vay` | `string_cord.mid` | `string_cord` (`piano`) | notes=34, vel=84..108, pedal=1 | `L4255-L4261` |
-| Strings / Pad | `hoa va vay` | `string_cord2.mid` | `string_cord` (`piano`) | notes=127, vel=38..87, pedal=29, rolled=9 | `L4262-L4287` |
-| Strings / Pad | `my_ballad_beat` | `string cord-Strings slow.mid` | `string cord-Strings slow` (`piano`) | notes=286, vel=31..103, pedal=27 | `L4507-L4555` |
-| Strings / Pad | `my_ballad_beat` | `string solo-Strings slow.mid` | `string solo-Strings slow` (`piano`) | notes=161, vel=46..109, rolled=8 | `L4556-L4598` |
-| Strings / Pad | `solo guitar template 1` | `string-Strings snail.mid` | `string-Strings snail` (`piano`) | notes=119, vel=54..97, pedal=21 | `L5428-L5443` |
+| Strings / Pad | `hoa va vay` | `string solo-Strings snail.mid` | `string solo-Strings snail` (`piano`) | notes=76, vel=68..106 | `L4232-L4256` |
+| Strings / Pad | `hoa va vay` | `string_cord.mid` | `string_cord` (`piano`) | notes=34, vel=84..108, pedal=1 | `L4257-L4263` |
+| Strings / Pad | `hoa va vay` | `string_cord2.mid` | `string_cord` (`piano`) | notes=127, vel=38..87, pedal=29, rolled=9 | `L4264-L4289` |
+| Strings / Pad | `my_ballad_beat` | `string cord-Strings slow.mid` | `string cord-Strings slow` (`piano`) | notes=286, vel=31..103, pedal=27 | `L4509-L4557` |
+| Strings / Pad | `my_ballad_beat` | `string solo-Strings slow.mid` | `string solo-Strings slow` (`piano`) | notes=161, vel=46..109, rolled=8 | `L4558-L4600` |
+| Strings / Pad | `solo guitar template 1` | `string-Strings snail.mid` | `string-Strings snail` (`piano`) | notes=119, vel=54..97, pedal=21 | `L5430-L5445` |
 | Synth / Lead | `Dare to Be Stupid-synth wave template` | `song.mid` | `PolySynth` (`polysynth`) | notes=1006, vel=49..84 | `L324-L1288` |
 | Synth / Lead | `Dare to Be Stupid-synth wave template` | `song.mid` | `SaxTenor (melody)` (`tenorsax`) | notes=466, vel=127..127 | `L324-L1288` |
 | Synth / Lead | `Dreams-disco template` | `Dreams.mid` | `SAW WAVE` (`sawlead`) | notes=606, vel=2..95 | `L1450-L2183` |
@@ -94,10 +94,10 @@
 | Synth / Lead | `Michael_Jackson disco` | `synth-Saw Wave.mid` | `synth-Saw Wave` (`piano`) | notes=38, vel=62..95, pedal=16 | `L3452-L3464` |
 | Synth / Lead | `ballad song template` | `brass.mid` | `brass` (`piano`) | notes=216, vel=53..97 | `L3572-L3588` |
 | Synth / Lead | `gian khong li gio` | `melody-VivesPS06.mid` | `melody-VivesPS06` (`piano`) | notes=151, vel=21..97 | `L3967-L4003` |
-| Synth / Lead | `hoa va vay` | `Flute.mid` | `Flute` (`piano`) | notes=36, vel=46..98, rolled=1 | `L4060-L4071` |
-| Synth / Lead | `hoa va vay` | `brass.mid` | `brass` (`piano`) | notes=34, vel=77..101 | `L4095-L4106` |
-| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=294, vel=4..108, rolled=70 | `L4611-L5351` |
-| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=215, vel=67..102 | `L4611-L5351` |
+| Synth / Lead | `hoa va vay` | `Flute.mid` | `Flute` (`piano`) | notes=36, vel=46..98, rolled=1 | `L4062-L4073` |
+| Synth / Lead | `hoa va vay` | `brass.mid` | `brass` (`piano`) | notes=34, vel=77..101 | `L4097-L4108` |
+| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=294, vel=4..108, rolled=70 | `L4613-L5353` |
+| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=215, vel=67..102 | `L4613-L5353` |
 | Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `PianoElec` (`program_2`) | notes=1199, vel=84..106 | `L324-L1288` |
 | Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `Dare To Be Stupid` (`piano`) | notes=2, vel=59..59 | `L324-L1288` |
 | Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `"Weird Al" Yankovic` (`piano`) | notes=2, vel=59..59 | `L324-L1288` |
@@ -109,11 +109,11 @@
 | Piano / Keys | `ballad song template` | `Concert Timpani.mid` | `Concert Timpani` (`piano`) | notes=102, vel=35..114, rolled=17 | `L3501-L3515` |
 | Piano / Keys | `ballad song template` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=1231, vel=21..96, pedal=130, rolled=7 | `L3732-L3804` |
 | Piano / Keys | `gian khong li gio` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=474, vel=31..90, pedal=68 | `L4004-L4053` |
-| Piano / Keys | `hoa va vay` | `e piano.mid` | `e piano` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4133-L4166` |
-| Piano / Keys | `hoa va vay` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4196-L4229` |
-| Piano / Keys | `hoa va vay` | `tivani.mid` | `tivani` (`piano`) | notes=22, vel=55..109, rolled=2 | `L4288-L4297` |
-| Piano / Keys | `my_ballad_beat` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=867, vel=11..96, pedal=73, rolled=21 | `L4432-L4506` |
-| Piano / Keys | `solo guitar template 1` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=217, vel=32..90, pedal=21 | `L5411-L5427` |
+| Piano / Keys | `hoa va vay` | `e piano.mid` | `e piano` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4135-L4168` |
+| Piano / Keys | `hoa va vay` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4198-L4231` |
+| Piano / Keys | `hoa va vay` | `tivani.mid` | `tivani` (`piano`) | notes=22, vel=55..109, rolled=2 | `L4290-L4299` |
+| Piano / Keys | `my_ballad_beat` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=867, vel=11..96, pedal=73, rolled=21 | `L4434-L4508` |
+| Piano / Keys | `solo guitar template 1` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=217, vel=32..90, pedal=21 | `L5413-L5429` |
 | Other | `Dare to Be Stupid-synth wave template` | `song.mid` | `Xylophon` (`xylophone`) | notes=159, vel=84..101 | `L324-L1288` |
 | Other | `Dare to Be Stupid-synth wave template` | `song.mid` | `Bright FX` (`program_100`) | notes=62, vel=85..85 | `L324-L1288` |
 | Other | `Dreams-disco template` | `Dreams.mid` | `SYN STR 2` (`program_51`) | notes=261, vel=70..70 | `L1450-L2183` |
@@ -126,8 +126,8 @@
 | Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_27` (`trombone`) | notes=187, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
 | Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_28` (`trombone`) | notes=176, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
 | Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_29` (`trombone`) | notes=195, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
-| Other | `rock template` | `song.mid` | `R` (`vibraphone`) | notes=387, vel=48..127 | `L4611-L5351` |
-| Other | `rock template` | `song.mid` | `_` (`program_100`) | notes=21, vel=91..118 | `L4611-L5351` |
+| Other | `rock template` | `song.mid` | `R` (`vibraphone`) | notes=387, vel=48..127 | `L4613-L5353` |
+| Other | `rock template` | `song.mid` | `_` (`program_100`) | notes=21, vel=91..118 | `L4613-L5353` |
 
 ---
 
@@ -4054,8 +4054,10 @@ You can learn piano chord progressions, piano melody writing, and how to build c
 
 ## [MIDI Project] `hoa va vay`
 
-### Project README (`readme.md`)
-_No readme.md found in this project folder._
+### Project README (`hoa va vay/readme.md`)
+```markdown
+this is a pop ballad beat
+```
 
 ### File: `Flute.mid` (`hoa va vay/Flute.mid`) — BPM: **62.5** | Time: **4/4** | Length: **7.74 bars** (30.95 beats)
 - **Track `Flute`** (ch=0, prog=0:piano, notes=36, vel=46..98 avg 91.4 std 8.2, ghost<60=2.8%, micro_offset=0.0364b, avg_notes/bar=5.1)

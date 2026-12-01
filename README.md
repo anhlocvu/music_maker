@@ -2,11 +2,11 @@
 
 Plugin Antigravity chuyên sáng tác **nhạc hòa tấu không lời (instrumental)** và **nhạc beat** sử dụng SoundFont (`.sf2`) và Python toolkit.
 
-## Cấu trúc Plugin (`music_maker_plugin/` — v1.11.0)
+## Cấu trúc Plugin (`music_maker_plugin/` — v1.12.0)
 
 ```text
 music_maker_plugin/
-├── plugin.json                        # Manifest Antigravity plugin (v1.11.0)
+├── plugin.json                        # Manifest Antigravity plugin (v1.12.0)
 ├── THIRD_PARTY.md                     # Ghi nhận giấy phép & bản quyền bên thứ ba
 ├── assets/logo.svg                    # Logo plugin
 ├── rules/
@@ -17,6 +17,7 @@ music_maker_plugin/
 │   ├── guitar-bass-expression/        # Biểu cảm guitar/bass (12 BendTypes, nfx/bfx, fretboard playability, tunings/capo, per-string MIDI/MPE)
 │   ├── producer-mindset-workflow/     # Executive producer, Making Music, PWYM, Song Planner protocol, 12-word seed, moods
 │   ├── genre-style-encyclopedia/      # Blueprint 23+ thể loại, 7-Axis Style Maps & 10 craft playbooks
+│   ├── edm-drop-and-section-craft/    # Kỹ thuật dựng Intro, đoạn Instrumental không lời (xoay texture mỗi 4-8 bar), Dance Chorus, Build-up EDM (Solberg/Smith, snare roll, riser, VA filter sweep, pre-drop silence), Drop đa dòng (House, Future Bass, Dubstep, Trap) & SuperSaw/Sub-bass/Sidechain DSP
 │   ├── music-theory-harmony/          # Hòa âm cơ bản đến cực kỳ nâng cao: Neo-Riemannian PLR/SLIDE/Hexatonic, Negative Harmony (CRT Z3xZ4), Lendvai Axis, Film CMCR, LCC, Upper Structures, Gospel polychords, Barry Harris 6th-Dim, Coltrane cycles & climax craft
 │   ├── counterpoint-fugue-and-post-tonal/ # Đối âm Species 1-5 & đối âm khả đảo (8ve/10th/12th), Canon, Fugue, PC-Set (29/224), Total Voice Leading (IFUNC), 12-Tone Serialism, Spectral melody & nhịp Schillinger r(a:b)
 │   ├── instrumental-soloing-improvisation/ # Solo nâng cao & ứng tác (guide tones, Harmonic Bricks, enclosures, 4-note cells, bebop, nhịp điệu Parker & Golden Mean 0.618)
@@ -35,7 +36,7 @@ music_maker_plugin/
 
 ## Tính năng chính
 
-1. **Điều phối đồng bộ**: `soundfont-music` là skill chính; khi kích hoạt plugin sẽ tự động nạp cùng tất cả 16 skill và 6 agent chuyên môn trong plugin.
+1. **Điều phối đồng bộ**: `soundfont-music` là skill chính; khi kích hoạt plugin sẽ tự động nạp cùng tất cả 17 skill và 6 agent chuyên môn trong plugin.
 2. **Song hành Ưu tiên Hàng đầu (`Docs ‖ midi_map.md`)**: Script `tools/generate_midi_map.py` quét kho `music_maker_plugin/midi/` và xuất ra file tĩnh `music_maker_plugin/midi_map.md` (có mục lục + dải dòng + toàn bộ nốt, velocity, Pedal CC64, Pitch Bend và `readme.md` của từng project). AI luôn đọc **song song** tài liệu chuyên gia trong các skills/agents cùng với `midi_map.md` (cả hai cùng là ưu tiên #1) như kiến thức âm nhạc nội tại, kế thừa 100% phong cách một cách âm thầm.
 3. **Giao tiếp Thuần Âm nhạc & Chủ động Chuyển đoạn / Báo trống**: AI giao tiếp hoàn toàn bằng ngôn ngữ nhà sản xuất âm nhạc (không nhắc đến mã nguồn/Python với người dùng cuối), đồng thời chủ động sáng tạo chuyển đoạn, báo trống (fills/pickups) và độ gối mượt mà nối kết cấu trúc bài nhạc.
 4. **Toolkit Hòa âm & Phối khí Nâng cao (`v1.5.0+`)**: Tích hợp sẵn đa hợp âm (`D|C7`), biến đổi `plr_transform`, `negative_harmony_pcs`, `coltrane_cycle`, `barry_harris_scale`, `upper_structure_triad`, các thế xếp `drop2`/`drop3`/`drop24`/`quartal_stack`/`so_what_voicing`, và chẩn đoán `register_clumps` trong `review_song.py`.

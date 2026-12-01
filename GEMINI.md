@@ -586,3 +586,39 @@ Giải quyết tận gốc lỗi AI đi hợp âm dàn dây (strings) bị ngắ
 - `uv run --with numpy --with scipy --with mido python -B -m unittest discover -s tools/tests -v` — xác nhận toàn bộ unit test (bao gồm 7 test cho chuỗi liên tục & runs).
 - `agy plugin validate --strict music_maker_plugin` — xác nhận đạt chuẩn (`skills 16 · agents 6 · rules 1 · hooks 0 · mcpServers 0 · sidecars 0`).
 - Kiểm tra JSON `plugin.json`, quét 0 rò rỉ đường dẫn `tai lieu`, và 0 link Markdown gãy trong toàn bộ file tạo mới/chỉnh sửa.
+
+---
+
+## Phiên làm việc: 2026-12-01 — Nâng cấp Intro / Instrumental / EDM Drop DSP Engine & Skill `edm-drop-and-section-craft` (v1.12.0)
+
+### Mục tiêu
+Khắc phục tình trạng AI dựng các đoạn Intro, đoạn hòa tấu không lời (Instrumental) và đặc biệt là Build-up / Drop EDM bị rời rạc hoặc thiếu lực do thiếu cả tri thức phối EDM/Section lẫn công cụ DSP thực chiến trong Python toolkit:
+1. Tìm kiếm, tải và trích xuất sang văn bản thuần (UTF-8) kho tài liệu chuyên sâu về Intro, Instrumental Breaks, Dance Chorus, EDM Build-up/Drop, SuperSaw, VA Filter và Mixdown vào `tai lieu/`.
+2. Áp dụng SpecKit (`specs/009-edm-drop-intro-instrumental/`) + ECC TDD + `llm-prompt-optimizer` để nâng cấp Python toolkit (`synth.py`, `fx.py`, `edm.py`, `song.py`, `instruments.py`, `review.py`, `analysis.py`) và tạo skill mới **`edm-drop-and-section-craft`**.
+3. Đồng bộ lại tài liệu `electronic.md` và `electronic-sounds.md` vốn trước đây tham chiếu sai sang API cũ, chạy `code-reviewer`, nghe thẩm định audio thực tế và xác nhận `agy plugin validate --strict`.
+
+### Những thay đổi đã thực hiện
+
+1. **Thu thập & Trích xuất Kho Tài liệu (`tai lieu/`, 36 tệp `.txt` + `00_MUC_LUC_TAI_LIEU.md`)**:
+   - `tai lieu/01_intro_and_instrumental_sections/` (13 tệp `.txt`): Emily Schwitzgebel (*MTO* 31.1, 2025), Drew Nobile (*MTO* 28.3, 2022), Alyssa Barna (*SMT-V* 6.4 *Dance Chorus*, 2020), *Open Music Theory v2* (6 chương Pop Form/Texture/Rhythm), và *Sound On Sound: Making Arrangements* Pt. 1–4 (Big George, Dominic Hawken, Andy Bush, Peter Gunn).
+   - `tai lieu/02_edm_and_drop_production/` (23 tệp `.txt`, gồm 5 PDF trích xuất toàn văn bằng `pymupdf` lưu bản gốc ở `_raw_pdfs/`): Ragnhild Torvanger Solberg (*Dancecult* 6.1, 2014), Adam Szabo (*How to Emulate the Super Saw*, KTH 2010), Vadim Zavalishin (*The Art of VA Filter Design* v2.1.2, 2018), Sahal Sajeer et al. (*EDMFormer*, arXiv:2603.08759, 2026), Tarekith (*Mixdowns.pdf* v1.1), Jeremy W. Smith (*MTO* 27.2, 2021), Mark J. Butler (*MTO* 7.6, 2001), Martin Finke (*PolyBLEP Oscillator*), *EDMProd* (Build-ups, *3 Ways to Write a Drop*, Progressive House, Future Bass, Dubstep, Sub-Bass, Tension & Energy), *Attack Magazine* (*10 Snare Rolls for the Drop*, *Endless Riser / Shepard Tone*), và *Sound On Sound* (*Side-chaining*, *Synth Pad Sounds*).
+
+2. **Nâng cấp Python Toolkit EDM & DSP (`soundfont-music/scripts/toolkit/engine/` + TDD `tools/tests/test_toolkit_edm.py`)**:
+   - `synth.py`: Bổ sung bộ tạo sóng **PolyBLEP** chống aliasing, 7-voice stereo SuperSaw theo đường cong detune/mix/HPF của Szabo (`supersaw`, `supersaw_lead`, `future_bass_chord`), `edm_pluck`, `sub_bass`, `reese_bass`, `acid_bass`, `wobble_bass`, `bass_808`, hiệu ứng chuyển đoạn (`noise_riser`, `downlifter`, `impact_hit`, `reverse_cymbal`), và trống điện tử (`kick_909`, `kick_808`, `snare_edm`, `clap_edm`, `hat_edm` kèm cờ `is_drum`/`is_unpitched`).
+   - `fx.py` (mới): Cài đặt bộ lọc RBJ/VA biquad LP/HP/BP giữ trạng thái Direct-Form-I mượt cho `sweep` (`svf_filter`), `apply_sidechain` ducking, `apply_gate` 16-step trance gate, `apply_delay` ping-pong theo BPM + HPF, `apply_saturate`, `apply_mono_below` crossover pha tuyến tính (`butter` + `sosfiltfilt`), `apply_gain_automation`, và `master_loudness` (`balanced`/`club`/`streaming`).
+   - `song.py` & `instruments.py`: Gắn chuỗi FX lên `Track` (`filter`, `filter_sweep`, `duck`, `gate_pattern`, `delay_fx`, `saturate`, `mono_below`, `automate_gain`), bảo toàn toàn bộ FX khi `export_stems(..., keep_pan=False)`, định tuyến trống EDM sang `bank=128` (`ch=9` trong `export_midi`), và hỗ trợ `Song.render(..., loudness=...)`.
+   - `edm.py` (mới) + `review.py` + `analysis.py`: Thêm `snare_roll`, `build_riser`, `pre_drop_cut` (cắt event, ngắt gain và tách pedal CC64), `drop_stack` (hỗ trợ `transpose` và slash-bass), `review_song(..., drop_beats=...)` (`unrelieved_buildup_lows`, bỏ qua track trống/FX unpitched trong kiểm tra hòa âm), và `analysis.analyze_sections()` (đo LUFS & `sub_120hz_corr` từng phân đoạn).
+
+3. **Skill Mới `edm-drop-and-section-craft` (`llm-prompt-optimizer`) & Đồng bộ Hệ sinh thái (`v1.12.0`)**:
+   - Tạo `music_maker_plugin/skills/edm-drop-and-section-craft/` (`SKILL.md`, `references/00-navigation.md`, `intro-architecture-and-hooks.md`, `instrumental-sections-and-breaks.md`, `edm-tension-and-buildup-mechanics.md`, `drop-engineering-and-subgenres.md`, `edm-synth-layering-and-toolkit-dsp.md`).
+   - Đồng bộ lại `genre-style-encyclopedia/references/playbooks/electronic.md` và `mixing-timbre-mastering/references/electronic-sounds.md` khớp 100% API của `soundfont-music`, cập nhật `soundfont-music/{SKILL.md,references/toolkit.md}`, `orchestration-arrangement/`, `mixing-timbre-mastering/SKILL.md`, `rules/AGENTS.md`, 4 agents (`executive-producer`, `composer-theorist`, `groove-arranger`, `soundfont-mix-engineer`), `THIRD_PARTY.md`, `plugin.json` (`1.12.0`), và `README.md`.
+
+4. **Xử lý Toàn bộ Góp ý `code-reviewer` (3 HIGH, 5 MEDIUM, 5 LOW) & Kiểm thử Audio**:
+   - Khắc phục 3 lỗi HIGH: nối liên tục trạng thái DF1 cho `wobble_bass` (hết click 344.5 Hz), truyền `bend`/`vibrato`/`cents` + fade-out 15 ms vào `_render_drum_hit`/`downlifter`/`impact_hit` để `snare_roll` tăng cao độ thực sự và hết pop cuối nốt, phân loại đúng trống EDM & FX unpitched trong `instruments.py`/`review.py`/`export_midi`.
+   - Khắc phục 5 MEDIUM & 5 LOW: chỉnh ngưỡng soft-clipper & streaming attenuation trong `master_loudness`, phát hiện nốt bass ngân dài xuyên qua vùng `pre_drop_cut` trong `review_song`, thêm `transpose` & slash-bass vào `drop_stack`, hỗ trợ `duck(by=[...])` nhiều track & tách CC64 trong `pre_drop_cut`, sửa 4 link gãy & thông số cũ trong `electronic.md`, chuẩn hóa mô tả RBJ/VA biquad, cập nhật bảng Files trong `toolkit.md`, và bổ sung test phủ toàn bộ các tình huống trên.
+   - Kiểm tra nghe thực tế + `analyze_audio.py` + `analyze_sections` trên bản dựng EDM thử nghiệm (`Intro -25.59 LUFS -> Build -13.48 LUFS -> Pre-drop Cut -18.74 LUFS -> Drop -9.65 LUFS`, `sub_corr=0.9991`, `peak=0.87021 / -1.21 dBTP`).
+
+### Kiểm thử sau cùng
+- `uv run --with numpy --with scipy --with mido python -B -m unittest discover -s tools/tests -v`: **43/43 tests OK** (28.136s).
+- `agy plugin validate --strict music_maker_plugin`: **Validation passed** (`skills 17 · agents 6 · rules 1 · hooks 0 · mcpServers 0 · sidecars 0`, 0 errors, 0 warnings).
+- Kiểm tra JSON `plugin.json`, 0 rò rỉ đường dẫn `tai lieu`, và 0 link Markdown gãy trong `music_maker_plugin/`: **OK**.

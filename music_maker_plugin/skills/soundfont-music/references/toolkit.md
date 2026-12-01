@@ -4,17 +4,19 @@
 | file | what it does |
 |---|---|
 | `engine/sf2.py` | SoundFont 2.04 parser + sampler (memory-mapped, `sampleModes` 0/1/3, `exclusiveClass` choke); `pitch_curve`, `pitch_lfo` |
-| `engine/synth.py` | built-in oscillators: `nes_pulse6/12/25/50`, `nes_triangle`, `nes_noise`, `osc_sine`, `osc_triangle` |
+| `engine/synth.py` | built-in oscillators & EDM synths: PolyBLEP `supersaw`/`supersaw_lead`/`future_bass_chord`/`edm_pluck`, `sub_bass`/`reese_bass`/`acid_bass`/`wobble_bass`/`bass_808`, `noise_riser`/`downlifter`/`impact_hit`/`reverse_cymbal`, `kick_909`/`kick_808`/`snare_edm`/`clap_edm`/`hat_edm`, plus NES chip voices |
+| `engine/fx.py` | RBJ/VA biquad `svf_filter` + sweeps, `apply_sidechain` ducking, `apply_gate`, `apply_delay` (BPM ping-pong + HPF), `apply_saturate`, `apply_mono_below`, `apply_gain_automation`, and `master_loudness` (`balanced`/`club`/`streaming`) |
+| `engine/edm.py` | `snare_roll(...)`, `build_riser(...)`, `pre_drop_cut(...)`, `drop_stack(...)` |
 | `engine/instruments.py` | `register_font(key, path)`, `GM` / `KITS` name tables, `INSTRUMENTS` (name -> ("main", bank, program)), `load()` |
-| `engine/song.py` | `Song`, `Track` (`gate=0.98`), step-string parser, `legato_chords`, `string_run`, pedal/strum/arpeggio, `exclusiveClass` choke, mixer + reverb, WAV/stems/MIDI/MPE/loop export |
+| `engine/song.py` | `Song`, `Track` (`gate=0.98`), step-string parser, `legato_chords`, `string_run`, pedal/strum/arpeggio, Track FX chain (`filter`, `filter_sweep`, `duck`, `gate_pattern`, `delay_fx`, `saturate`, `mono_below`, `automate_gain`), `exclusiveClass` choke, mixer + reverb, WAV/stems/MIDI/MPE/loop export |
 | `engine/midi_io.py` | `parse_midi_file`, `discover_midi_sources`, `load_midi_into_track` (notes + CC64 pedals) |
 | `engine/rpp.py` | `load_rpp(path)` reads a Reaper project into a Song |
 | `engine/harmony.py` | `parse(symbol)` (incl. polychord `D\|C7`), `chord_at`, `pitch_class`, `midi_to_name`, `plr_transform`, `negative_harmony_pcs`, `coltrane_cycle`, `barry_harris_scale`, `upper_structure_triad` |
 | `engine/voicing.py` | `voice_lead(...)` DP voice-leading with `LOW_INTERVAL_LIMITS`, `apply_voicings(...)`, `drop2`, `drop3`, `drop24`, `quartal_stack`, `so_what_voicing`, `upper_structure_voicing` |
 | `engine/expression.py` | `humanize_track(...)` / `humanize_song(...)`, `expressive_bends(...)`, `make_bend_curve(...)`: timing/velocity humanization + phrasing-aware pitch bends |
 | `engine/patterns.py` | `list_patterns(...)`, `pattern_to_steps(...)` (729 classic drum patterns), `drum_stats_suggest(...)` (Groove MIDI stats) |
-| `engine/review.py` | `review_song(...)`, `symbolic_metrics(...)` & `format_review(...)`: detects `low_intervals`, `register_clumps`, `vertical_rubs`, `outside_chord`, `out_of_scale_bends`, `parallels`, `static_loops`, plus GTR-CTRL `PCE`/`GC`/`PIP`/`UIP` |
-| `engine/analysis.py` | `analyze_wav(...)`, `analyze_song_mix(...)`, `slice_wav(...)`, `build_auto_profile_windows(...)`, `slice_wav_segments(...)`: K-weighted LUFS, 6-band balance, spectral slope vs `tonal-references.json`, stem check, and variable-duration WAV slicing |
+| `engine/review.py` | `review_song(..., drop_beats=...)`, `symbolic_metrics(...)` & `format_review(...)`: detects `low_intervals`, `register_clumps`, `vertical_rubs`, `outside_chord`, `out_of_scale_bends`, `parallels`, `static_loops`, `unrelieved_buildup_lows`, plus GTR-CTRL `PCE`/`GC`/`PIP`/`UIP` |
+| `engine/analysis.py` | `analyze_wav(...)`, `analyze_song_mix(...)`, `analyze_sections(...)`, `slice_wav(...)`, `build_auto_profile_windows(...)`, `slice_wav_segments(...)`: K-weighted LUFS, 6-band balance, spectral slope vs `tonal-references.json`, sub-120 Hz L/R correlation, stem check, and variable-duration WAV slicing |
 | `render.py` | `python render.py [song ...]`; exports mix WAV, MIDI, and `out/<song>/multi_track/*.wav` stems |
 | `review_song.py` | `python review_song.py <song>` runs score-level diagnostics before/after rendering |
 | `analyze_audio.py` | `python analyze_audio.py out/<song>.wav --stems out/<song>/multi_track --ref pop` runs quantitative NumPy QA |
@@ -156,4 +158,30 @@ usv = voicing.upper_structure_voicing("C", "II", "maj")           # {'shell': [4
 # 4. Same-family low-mid register crowding (< C4, 1-2 st apart) & out-of-scale bend review
 report = review.review_song(song, scale="C major")
 print(report["register_clumps"], report["low_intervals"], report["out_of_scale_bends"])
+```
+
+## EDM Synthesis, Time-Varying DSP & Section-Drop Helpers (`v1.12.0`)
+- **`engine/synth.py`**: Anti-aliased PolyBLEP EDM synths (`supersaw`, `supersaw_lead`, `future_bass_chord`, `edm_pluck`, `sub_bass`, `reese_bass`, `acid_bass`, `wobble_bass`, `bass_808`), Transition FX (`noise_riser`, `downlifter`, `impact_hit`, `reverse_cymbal`), and electronic drums (`kick_909`, `kick_808`, `snare_edm`, `clap_edm`, `hat_edm`).
+- **`engine/fx.py` + `Track` FX Chain** (preserved in both `Song.render()` and `Song.export_stems(..., keep_pan=False)`):
+```python
+from engine import edm, analysis, review
+
+chords.filter(mode="hp", cutoff_hz=200.0, resonance=0.25)
+lead.filter_sweep(mode="lp", start_beat=0.0, end_beat=16.0, start_hz=350.0, end_hz=4500.0, resonance=0.35)
+sub.duck(by="drums", depth_db=10.0, release_ms=160.0).mono_below(120.0)
+chords.duck(by="drums", depth_db=9.0)          # release_ms defaults to 30000/bpm (1/8 note)
+pad.gate_pattern("x.x.xx.x", step=0.25, depth=0.9)
+lead.delay_fx(beats=0.75, feedback=0.35, mix=0.24, ping_pong=True, hp_hz=350.0)
+mid.saturate(drive=0.3).automate_gain([(0.0, 1.0), (15.0, 0.0), (16.0, 1.0)])
+
+# EDM Build-Up, Pre-Drop Breath & Drop Helpers
+edm.snare_roll(snare, start_beat=16.0, bars=4, vel_start=50, vel_end=120, pitch_rise_semi=7.0, pre_drop_cut_beats=1.0)
+edm.build_riser(riser, start_beat=16.0, bars=4, pre_drop_cut_beats=1.0)
+edm.pre_drop_cut([lead, pad], drop_beat=32.0, cut_beats=1.0)
+edm.drop_stack(sub, mid, wide, ["Am", "F", "C", "G"], beats=4.0, at=32.0)
+
+# Club / Streaming Mastering & Section Diagnostics
+mix = song.render("out/edm.wav", loudness="club")   # "balanced" (default), "club" (~-9 LUFS), "streaming" (~-14 LUFS)
+rep = review.review_song(song, drop_beats=[32.0])   # flags unrelieved_buildup_lows
+sec = analysis.analyze_sections(mix, {"build": (7.5, 14.5), "drop": (15.0, 30.0)})
 ```

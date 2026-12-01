@@ -20,7 +20,7 @@ import numpy as np
 from scipy.signal import fftconvolve
 
 from .sf2 import SoundFont, build_bend_curve
-from . import instruments
+from . import fx, instruments
 
 SR = 44100
 NOTE_BASE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -67,6 +67,85 @@ class Track:
         self.gate = gate_val
         self.events = []  # (start_beat, beats, key, velocity, bend or None)
         self.pedals = []  # (start_beat, end_beat) sustain pedal CC64 intervals
+        self._fx_ops = []  # ordered DSP chain: (op_name, kwargs)
+
+    def filter(self, mode="lp", cutoff_hz=1000.0, resonance=0.3):
+        """Apply static LP/HP/BP resonant VA filter to this track."""
+        self._fx_ops.append(("filter", dict(mode=mode, cutoff_hz=float(cutoff_hz), resonance=float(resonance))))
+        return self
+
+    def filter_sweep(self, mode="hp", start_beat=0.0, end_beat=16.0, start_hz=80.0, end_hz=1800.0, resonance=0.35):
+        """Automate resonant LP/HP/BP cutoff across `[start_beat, end_beat]`."""
+        self._fx_ops.append((
+            "filter_sweep",
+            dict(
+                mode=mode,
+                start_beat=float(start_beat),
+                end_beat=float(end_beat),
+                start_hz=float(start_hz),
+                end_hz=float(end_hz),
+                resonance=float(resonance),
+            ),
+        ))
+        return self
+
+    def duck(self, by="kick", depth_db=9.0, release_ms=None, attack_ms=5.0, grid_beats=None):
+        """Sidechain-duck this track on another track's kick hits or a beat grid."""
+        self._fx_ops.append((
+            "duck",
+            dict(
+                by=by,
+                depth_db=float(depth_db),
+                release_ms=None if release_ms is None else float(release_ms),
+                attack_ms=float(attack_ms),
+                grid_beats=None if grid_beats is None else float(grid_beats),
+            ),
+        ))
+        return self
+
+    def gate_pattern(self, pattern="x.x.xx.x", step=0.25, depth=0.9, smooth_ms=4.0, start_beat=0.0, end_beat=None):
+        """Apply tempo-synced trance gate pattern (`x`=open, `.`=ducked, `-`=hold)."""
+        self._fx_ops.append((
+            "gate",
+            dict(
+                pattern=str(pattern),
+                step_beats=float(step),
+                depth=float(depth),
+                smooth_ms=float(smooth_ms),
+                start_beat=float(start_beat),
+                end_beat=None if end_beat is None else float(end_beat),
+            ),
+        ))
+        return self
+
+    def delay_fx(self, beats=0.75, feedback=0.35, mix=0.25, ping_pong=True, hp_hz=350.0):
+        """Add BPM-synced stereo or ping-pong delay with high-pass cleanup."""
+        self._fx_ops.append((
+            "delay",
+            dict(
+                beats=float(beats),
+                feedback=float(feedback),
+                mix=float(mix),
+                ping_pong=bool(ping_pong),
+                hp_hz=float(hp_hz),
+            ),
+        ))
+        return self
+
+    def saturate(self, drive=0.3):
+        """Add soft harmonic saturation to this track."""
+        self._fx_ops.append(("saturate", dict(drive=float(drive))))
+        return self
+
+    def mono_below(self, hz=120.0):
+        """Collapse stereo width below `hz` to mono for clean low-end punch."""
+        self._fx_ops.append(("mono_below", dict(hz=float(hz))))
+        return self
+
+    def automate_gain(self, points):
+        """Apply piecewise-linear gain envelope over `[(beat, gain), ...]`."""
+        self._fx_ops.append(("gain_auto", dict(points=[(float(b), float(g)) for b, g in points])))
+        return self
 
     @staticmethod
     def _to_midi_key(item, transpose=0):
@@ -452,21 +531,99 @@ class Song:
                     buf[i:i + m, 1] += v[:m, 1] * np.sin(a * np.pi / 2) * 1.4142
                 else:
                     buf[i:i + m] += v[:m]
+        buf = self._apply_track_fx(t, buf, post_pan=False)
         pan = t.pan if keep_pan else 0.0
         p = 0.5 if (keep_pan and t.autopan) else (pan + 1) / 2
         buf[:, 0] *= t.volume * np.cos(p * np.pi / 2) * 1.4142
         buf[:, 1] *= t.volume * np.sin(p * np.pi / 2) * 1.4142
+        buf = self._apply_track_fx(t, buf, post_pan=True)
         return buf, preset.name
+
+    def _sidechain_triggers_sec(self, target, by, grid_beats):
+        if grid_beats is not None and grid_beats > 0:
+            span = max(target.length(), max((tr.length() for tr in self.tracks), default=0.0))
+            beats = np.arange(0.0, span, float(grid_beats))
+            return [self.beats_to_sec(float(b)) for b in beats]
+        if isinstance(by, (list, tuple)):
+            if by and all(isinstance(item, (int, float, np.integer, np.floating)) and not isinstance(item, bool) for item in by):
+                return [self.beats_to_sec(float(b)) for b in by]
+            names = [str(item) for item in by]
+        else:
+            names = [str(by)]
+
+        trig_beats = []
+        for raw_name in names:
+            key_name = raw_name.lower()
+            src_tracks = [tr for tr in self.tracks if tr is not target and tr.name.lower() == key_name]
+            if not src_tracks:
+                src_tracks = [tr for tr in self.tracks if tr is not target and key_name in tr.name.lower()]
+            if not src_tracks and key_name == "kick":
+                src_tracks = [
+                    tr for tr in self.tracks
+                    if tr is not target and (
+                        "drum" in tr.name.lower()
+                        or "kick" in str(tr.instrument).lower()
+                        or instruments.resolve(tr.instrument)[1] >= 127
+                    )
+                ]
+            for src in src_tracks:
+                kicks = [ev[0] for ev in src.events if ev[2] in (35, 36)]
+                chosen = kicks if (kicks and key_name in ("kick", "drums")) else [ev[0] for ev in src.events]
+                for s in chosen:
+                    eff = s + (self.swing * 0.5 if self.swing and (s * 2) % 1 == 0.5 else 0.0)
+                    trig_beats.append(eff)
+        return sorted(self.beats_to_sec(b) for b in set(round(x, 6) for x in trig_beats))
+
+    def _apply_track_fx(self, t, buf, post_pan=False):
+        ops = getattr(t, "_fx_ops", None)
+        if not ops:
+            return buf
+        for op, kw in ops:
+            if post_pan:
+                if op == "mono_below":
+                    buf = fx.apply_mono_below(buf, SR, hz=kw["hz"])
+                continue
+            if op == "filter":
+                buf = fx.svf_filter(buf, SR, mode=kw["mode"], cutoff_hz=kw["cutoff_hz"], resonance=kw["resonance"])
+            elif op == "filter_sweep":
+                sweep = (
+                    self.beats_to_sec(kw["start_beat"]),
+                    self.beats_to_sec(kw["end_beat"]),
+                    kw["start_hz"],
+                    kw["end_hz"],
+                )
+                buf = fx.svf_filter(buf, SR, mode=kw["mode"], resonance=kw["resonance"], sweep=sweep)
+            elif op == "duck":
+                trigs = self._sidechain_triggers_sec(t, kw["by"], kw["grid_beats"])
+                rel_ms = kw["release_ms"] if kw["release_ms"] is not None else (30000.0 / float(self.bpm))
+                buf = fx.apply_sidechain(buf, trigs, SR, depth_db=kw["depth_db"], attack_ms=kw["attack_ms"], release_ms=rel_ms)
+            elif op == "gate":
+                buf = fx.apply_gate(
+                    buf, self.bpm, SR,
+                    pattern=kw["pattern"], step_beats=kw["step_beats"], depth=kw["depth"],
+                    smooth_ms=kw["smooth_ms"], start_beat=kw["start_beat"], end_beat=kw["end_beat"],
+                )
+            elif op == "delay":
+                buf = fx.apply_delay(
+                    buf, self.bpm, SR,
+                    beats=kw["beats"], feedback=kw["feedback"], mix=kw["mix"],
+                    ping_pong=kw["ping_pong"], hp_hz=kw["hp_hz"],
+                )
+            elif op == "saturate":
+                buf = fx.apply_saturate(buf, drive=kw["drive"])
+            elif op == "gain_auto":
+                buf = fx.apply_gain_automation(buf, SR, self.bpm, kw["points"])
+        return buf
 
     # ------------------------------------------------------------------ audio
     def _mix_samples_count(self):
         length = max((t.length() * max(1.0, t.gate) for t in self.tracks), default=0.0)
         return int(self.beats_to_sec(length) * SR) + SR * 4
 
-    def render(self, path=None, trim=True):
+    def render(self, path=None, trim=True, loudness="balanced", ceiling_db=-1.0):
         """Mix every track. Writes a WAV if `path` is given; always returns the
-        stereo float array (normalized). trim=False keeps the full length, which
-        matters when cutting exact loop points out of the result."""
+        stereo float array (normalized). `loudness` can be 'balanced' (peak-norm),
+        'club' (~-9 LUFS soft-clip + limiter), or 'streaming' (~-14 LUFS)."""
         n = self._mix_samples_count()
         dry = np.zeros((n, 2), np.float32)
         wet = np.zeros((n, 2), np.float32)
@@ -479,8 +636,7 @@ class Song:
         if trim:  # trim trailing silence
             nz = np.nonzero(np.abs(mix).max(axis=1) > 1e-4)[0]
             mix = mix[: (nz[-1] + 1 if len(nz) else 1)]
-        peak = np.abs(mix).max() or 1.0
-        mix *= self.master / peak
+        mix = fx.master_loudness(mix, SR, mode=loudness, master=self.master, ceiling_db=ceiling_db)
         if path:
             _write_wav(path, mix)
         return mix
