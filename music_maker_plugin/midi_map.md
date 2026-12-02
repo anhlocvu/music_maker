@@ -6,128 +6,130 @@
 
 | # | Project | Type | Files | BPM / Time | Lines (`midi_map.md`) |
 |---|---|---|---|---|---|
-| 1 | `Come Take My Hand-techno template` | Folder | 1 | 168.0 BPM (4/4) | `L134-L314` |
-| 2 | `Dare to Be Stupid-synth wave template` | Folder | 1 | 178.0 BPM (4/4) | `L316-L1288` |
-| 3 | `Don't Stop 'Til You Get Enough` | Folder | 1 | 120.0 BPM (4/4) | `L1290-L1441` |
-| 4 | `Dreams-disco template` | Folder | 1 | 133.0 BPM (4/4) | `L1443-L2183` |
-| 5 | `Have a Nice Day-jazz template` | Folder | 1 | 120.0 BPM (4/4) | `L2185-L3156` |
-| 6 | `Michael_Jackson disco` | Folder | 10 | 110.0 BPM (4/4) | `L3158-L3464` |
-| 7 | `ballad song template` | Folder | 11 | 60.0 BPM (4/4) | `L3466-L3913` |
-| 8 | `drum fill template1` | Folder | 4 | 120.0 BPM (4/4) | `L3915-L3953` |
-| 9 | `gian khong li gio` | Folder | 2 | 80.0 BPM (4/4) | `L3955-L4053` |
-| 10 | `hoa va vay` | Folder | 12 | 62.5 BPM (4/4) | `L4055-L4299` |
-| 11 | `my_ballad_beat` | Folder | 7 | 70.0 BPM (4/4) | `L4301-L4600` |
-| 12 | `rock template` | Folder | 1 | 138.0 BPM (4/4) | `L4602-L5353` |
-| 13 | `solo guitar template 1` | Folder | 5 | 68.0 BPM (4/4) | `L5355-L5445` |
+| 1 | `Come Take My Hand-techno template` | Folder | 1 | 168.0 BPM (4/4) | `L136-L316` |
+| 2 | `Dare to Be Stupid-synth wave template` | Folder | 1 | 178.0 BPM (4/4) | `L318-L1290` |
+| 3 | `Don't Stop 'Til You Get Enough` | Folder | 1 | 120.0 BPM (4/4) | `L1292-L1443` |
+| 4 | `Dreams-disco template` | Folder | 1 | 133.0 BPM (4/4) | `L1445-L2185` |
+| 5 | `Have a Nice Day-jazz template` | Folder | 1 | 120.0 BPM (4/4) | `L2187-L3158` |
+| 6 | `Michael_Jackson disco` | Folder | 10 | 110.0 BPM (4/4) | `L3160-L3466` |
+| 7 | `ballad song template` | Folder | 11 | 60.0 BPM (4/4) | `L3468-L3915` |
+| 8 | `drum fill template1` | Folder | 4 | 120.0 BPM (4/4) | `L3917-L3955` |
+| 9 | `gian khong li gio` | Folder | 2 | 80.0 BPM (4/4) | `L3957-L4055` |
+| 10 | `hoa va vay` | Folder | 12 | 62.5 BPM (4/4) | `L4057-L4301` |
+| 11 | `my_ballad_beat` | Folder | 7 | 70.0 BPM (4/4) | `L4303-L4602` |
+| 12 | `piano template` | Folder | 1 | 67.0 BPM (2/4) | `L4604-L4714` |
+| 13 | `rock template` | Folder | 1 | 138.0 BPM (4/4) | `L4716-L5467` |
+| 14 | `solo guitar template 1` | Folder | 5 | 68.0 BPM (4/4) | `L5469-L5559` |
 
 ## 2. Instrument & Track Lookup
 
 | Category | Project | File | Track | Details | Lines |
 |---|---|---|---|---|---|
-| Drums / Percussion | `Come Take My Hand-techno template` | `song.mid` | `Track_0` (`drums`) | notes=10295, vel=1..127 | `L141-L314` |
-| Drums / Percussion | `Dare to Be Stupid-synth wave template` | `song.mid` | `Percussion` (`drums`) | notes=1014, vel=51..102 | `L324-L1288` |
-| Drums / Percussion | `Dare to Be Stupid-synth wave template` | `song.mid` | `ReversCym` (`reversecymbal`) | notes=2, vel=85..85 | `L324-L1288` |
-| Drums / Percussion | `Don't Stop 'Til You Get Enough` | `song.mid` | `Don't Stop 'Til...` (`drums`) | notes=9783, vel=45..127, pedal=77, bend=1536 | `L1299-L1441` |
-| Drums / Percussion | `Dreams-disco template` | `Dreams.mid` | `REVERSCYMB` (`reversecymbal`) | notes=1, vel=89..89 | `L1450-L2183` |
-| Drums / Percussion | `Dreams-disco template` | `Dreams.mid` | `DRUMS` (`drums`) | notes=3232, vel=35..127 | `L1450-L2183` |
-| Drums / Percussion | `Dreams-disco template` | `Dreams.mid` | `DRUMS` (`steelguitar`) | notes=480, vel=50..80 | `L1450-L2183` |
-| Drums / Percussion | `Have a Nice Day-jazz template` | `song.mid` | `Track_14` (`drums`) | notes=1171, vel=1..126 | `L2192-L3156` |
-| Drums / Percussion | `Michael_Jackson disco` | `drum-ROOM.mid` | `drum-ROOM` (`piano`) | notes=631, vel=45..110 | `L3333-L3386` |
-| Drums / Percussion | `ballad song template` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=1258, vel=21..126 | `L3589-L3640` |
-| Drums / Percussion | `ballad song template` | `roll cymbal-DANCE.mid` | `roll cymbal-DANCE` (`piano`) | notes=6, vel=81..103 | `L3805-L3815` |
-| Drums / Percussion | `drum fill template1` | `fill_1.mid` | `BassMidiVsti` (`piano`) | notes=12, vel=56..116 | `L3922-L3929` |
-| Drums / Percussion | `drum fill template1` | `fill_2.mid` | `BassMidiVsti` (`piano`) | notes=13, vel=66..106, rolled=1 | `L3930-L3937` |
-| Drums / Percussion | `drum fill template1` | `fill_3.mid` | `BassMidiVsti` (`piano`) | notes=20, vel=66..116, rolled=2 | `L3938-L3946` |
-| Drums / Percussion | `drum fill template1` | `fill_4.mid` | `BassMidiVsti` (`piano`) | notes=27, vel=26..106 | `L3947-L3953` |
-| Drums / Percussion | `hoa va vay` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=235, vel=5..119 | `L4109-L4134` |
-| Drums / Percussion | `my_ballad_beat` | `drum.mid` | `drum` (`piano`) | notes=833, vel=13..126 | `L4383-L4417` |
-| Drums / Percussion | `rock template` | `song.mid` | `E` (`drums`) | notes=2454, vel=20..127 | `L4613-L5353` |
-| Drums / Percussion | `solo guitar template 1` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=204, vel=32..116 | `L5378-L5394` |
-| Bass | `Dare to Be Stupid-synth wave template` | `song.mid` | `SynBass1` (`synthbass`) | notes=729, vel=75..106 | `L324-L1288` |
-| Bass | `Dreams-disco template` | `Dreams.mid` | `SYN BASS 1` (`synthbass`) | notes=648, vel=104..125 | `L1450-L2183` |
-| Bass | `Have a Nice Day-jazz template` | `song.mid` | `Track_15` (`acousticbass`) | notes=499, vel=40..110 | `L2192-L3156` |
-| Bass | `Michael_Jackson disco` | `bass-Synth Bass 1.mid` | `bass-Synth Bass 1` (`piano`) | notes=316, vel=73..103 | `L3241-L3289` |
-| Bass | `ballad song template` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=386, vel=32..101, bent=19 | `L3516-L3571` |
-| Bass | `hoa va vay` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=97, vel=65..103, bent=6 | `L4074-L4096` |
-| Bass | `my_ballad_beat` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=206, vel=42..98, bent=14 | `L4341-L4382` |
-| Bass | `rock template` | `song.mid` | `T` (`pickbass`) | notes=435, vel=32..95, bent=371 | `L4613-L5353` |
-| Bass | `solo guitar template 1` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=62, vel=58..99, bent=4 | `L5362-L5377` |
-| Guitar / Plucked | `Dare to Be Stupid-synth wave template` | `song.mid` | `GtrOverdrv` (`odguitar`) | notes=1149, vel=54..102 | `L324-L1288` |
-| Guitar / Plucked | `Dare to Be Stupid-synth wave template` | `song.mid` | `GtrSteel` (`steelguitar`) | notes=48, vel=110..110 | `L324-L1288` |
-| Guitar / Plucked | `Michael_Jackson disco` | `guitar funky.mid` | `guitar funky` (`piano`) | notes=229, vel=40..97 | `L3387-L3398` |
-| Guitar / Plucked | `ballad song template` | `guitar lead-Overdrive Guitar.mid` | `guitar lead-Overdrive Guitar` (`piano`) | notes=146, vel=59..97, pedal=1, bent=37, rolled=13 | `L3641-L3667` |
-| Guitar / Plucked | `ballad song template` | `guitar_acoustic-Steel String Guitar.mid` | `guitar_acoustic-Steel String Guitar` (`piano`) | notes=920, vel=9..97, pedal=80 | `L3668-L3720` |
-| Guitar / Plucked | `hoa va vay` | `guitar lead-Overdrive Guitar.mid` | `guitar lead-Overdrive Guitar` (`piano`) | notes=17, vel=87..101, bent=11 | `L4169-L4179` |
-| Guitar / Plucked | `hoa va vay` | `guitar-Steel Guitar.mid` | `guitar-Steel Guitar` (`piano`) | notes=199, vel=38..95, pedal=29 | `L4180-L4197` |
-| Guitar / Plucked | `my_ballad_beat` | `acoustic_guitar-Steel Guitar.mid` | `acoustic_guitar-Steel Guitar` (`piano`) | notes=339, vel=32..96, pedal=34 | `L4308-L4340` |
-| Guitar / Plucked | `my_ballad_beat` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=106, vel=53..100, bent=29, rolled=12 | `L4418-L4433` |
-| Guitar / Plucked | `rock template` | `song.mid` | `I` (`distguitar`) | notes=879, vel=19..118, bent=274, rolled=165 | `L4613-L5353` |
-| Guitar / Plucked | `rock template` | `song.mid` | `E` (`odguitar`) | notes=189, vel=32..127, bent=89, rolled=5 | `L4613-L5353` |
-| Guitar / Plucked | `rock template` | `song.mid` | `V` (`odguitar`) | notes=295, vel=79..116 | `L4613-L5353` |
-| Guitar / Plucked | `rock template` | `song.mid` | `E` (`mutedguitar`) | notes=324, vel=40..118 | `L4613-L5353` |
-| Guitar / Plucked | `solo guitar template 1` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=71, vel=62..103, bent=24 | `L5395-L5412` |
-| Strings / Pad | `Dare to Be Stupid-synth wave template` | `song.mid` | `ChoirAahs` (`choir`) | notes=350, vel=114..114 | `L324-L1288` |
-| Strings / Pad | `Dare to Be Stupid-synth wave template` | `song.mid` | `OrchHit` (`orchhit`) | notes=5, vel=91..91 | `L324-L1288` |
-| Strings / Pad | `Dreams-disco template` | `Dreams.mid` | `TREMOLOSTR` (`tremolostrings`) | notes=184, vel=65..65 | `L1450-L2183` |
-| Strings / Pad | `Michael_Jackson disco` | `Strings.mid` | `Strings` (`piano`) | notes=246, vel=57..105 | `L3203-L3240` |
-| Strings / Pad | `ballad song template` | `pad-Warm Pad.mid` | `pad-Warm Pad` (`piano`) | notes=13, vel=37..90, pedal=4 | `L3721-L3731` |
-| Strings / Pad | `ballad song template` | `string cord-Strings snail.mid` | `string cord-Strings snail` (`piano`) | notes=849, vel=41..111, pedal=72 | `L3816-L3871` |
-| Strings / Pad | `ballad song template` | `string solo-Strings snail.mid` | `string solo-Strings snail` (`piano`) | notes=132, vel=51..101, pedal=1 | `L3872-L3913` |
-| Strings / Pad | `hoa va vay` | `string solo-Strings snail.mid` | `string solo-Strings snail` (`piano`) | notes=76, vel=68..106 | `L4232-L4256` |
-| Strings / Pad | `hoa va vay` | `string_cord.mid` | `string_cord` (`piano`) | notes=34, vel=84..108, pedal=1 | `L4257-L4263` |
-| Strings / Pad | `hoa va vay` | `string_cord2.mid` | `string_cord` (`piano`) | notes=127, vel=38..87, pedal=29, rolled=9 | `L4264-L4289` |
-| Strings / Pad | `my_ballad_beat` | `string cord-Strings slow.mid` | `string cord-Strings slow` (`piano`) | notes=286, vel=31..103, pedal=27 | `L4509-L4557` |
-| Strings / Pad | `my_ballad_beat` | `string solo-Strings slow.mid` | `string solo-Strings slow` (`piano`) | notes=161, vel=46..109, rolled=8 | `L4558-L4600` |
-| Strings / Pad | `solo guitar template 1` | `string-Strings snail.mid` | `string-Strings snail` (`piano`) | notes=119, vel=54..97, pedal=21 | `L5430-L5445` |
-| Synth / Lead | `Dare to Be Stupid-synth wave template` | `song.mid` | `PolySynth` (`polysynth`) | notes=1006, vel=49..84 | `L324-L1288` |
-| Synth / Lead | `Dare to Be Stupid-synth wave template` | `song.mid` | `SaxTenor (melody)` (`tenorsax`) | notes=466, vel=127..127 | `L324-L1288` |
-| Synth / Lead | `Dreams-disco template` | `Dreams.mid` | `SAW WAVE` (`sawlead`) | notes=606, vel=2..95 | `L1450-L2183` |
-| Synth / Lead | `Dreams-disco template` | `Dreams.mid` | `SAW WAVE` (`sawlead`) | notes=1616, vel=82..95 | `L1450-L2183` |
-| Synth / Lead | `Dreams-disco template` | `Dreams.mid` | `SAW WAVE` (`sawlead`) | notes=184, vel=58..58 | `L1450-L2183` |
-| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_17` (`sax`) | notes=209, vel=17..93, bent=3, rolled=3 | `L2192-L3156` |
-| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_18` (`sax`) | notes=97, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
-| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_19` (`tenorsax`) | notes=203, vel=17..88, bent=1, rolled=3 | `L2192-L3156` |
-| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_20` (`tenorsax`) | notes=80, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
-| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_21` (`barisax`) | notes=112, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
-| Synth / Lead | `Michael_Jackson disco` | `brass.mid` | `brass` (`piano`) | notes=23, vel=21..96 | `L3323-L3332` |
-| Synth / Lead | `Michael_Jackson disco` | `melody.mid` | `melody` (`piano`) | notes=170, vel=36..106, bent=46 | `L3399-L3436` |
-| Synth / Lead | `Michael_Jackson disco` | `synth-Saw Wave.mid` | `synth-Saw Wave` (`piano`) | notes=38, vel=62..95, pedal=16 | `L3452-L3464` |
-| Synth / Lead | `ballad song template` | `brass.mid` | `brass` (`piano`) | notes=216, vel=53..97 | `L3572-L3588` |
-| Synth / Lead | `gian khong li gio` | `melody-VivesPS06.mid` | `melody-VivesPS06` (`piano`) | notes=151, vel=21..97 | `L3967-L4003` |
-| Synth / Lead | `hoa va vay` | `Flute.mid` | `Flute` (`piano`) | notes=36, vel=46..98, rolled=1 | `L4062-L4073` |
-| Synth / Lead | `hoa va vay` | `brass.mid` | `brass` (`piano`) | notes=34, vel=77..101 | `L4097-L4108` |
-| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=294, vel=4..108, rolled=70 | `L4613-L5353` |
-| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=215, vel=67..102 | `L4613-L5353` |
-| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `PianoElec` (`program_2`) | notes=1199, vel=84..106 | `L324-L1288` |
-| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `Dare To Be Stupid` (`piano`) | notes=2, vel=59..59 | `L324-L1288` |
-| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `"Weird Al" Yankovic` (`piano`) | notes=2, vel=59..59 | `L324-L1288` |
-| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `mrdata@primenet.com` (`piano`) | notes=2, vel=59..59 | `L324-L1288` |
-| Piano / Keys | `Have a Nice Day-jazz template` | `song.mid` | `Track_16` (`piano`) | notes=857, vel=41..115, pedal=1, rolled=145 | `L2192-L3156` |
-| Piano / Keys | `Michael_Jackson disco` | `Brightness.mid` | `Brightness` (`piano`) | notes=176, vel=68..101 | `L3166-L3202` |
-| Piano / Keys | `Michael_Jackson disco` | `bogo-ROOM.mid` | `bogo-ROOM` (`piano`) | notes=224, vel=75..104 | `L3290-L3322` |
-| Piano / Keys | `Michael_Jackson disco` | `piano-Legend EP 2.mid` | `piano-Legend EP 2` (`piano`) | notes=74, vel=54..93, pedal=16 | `L3437-L3451` |
-| Piano / Keys | `ballad song template` | `Concert Timpani.mid` | `Concert Timpani` (`piano`) | notes=102, vel=35..114, rolled=17 | `L3501-L3515` |
-| Piano / Keys | `ballad song template` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=1231, vel=21..96, pedal=130, rolled=7 | `L3732-L3804` |
-| Piano / Keys | `gian khong li gio` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=474, vel=31..90, pedal=68 | `L4004-L4053` |
-| Piano / Keys | `hoa va vay` | `e piano.mid` | `e piano` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4135-L4168` |
-| Piano / Keys | `hoa va vay` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4198-L4231` |
-| Piano / Keys | `hoa va vay` | `tivani.mid` | `tivani` (`piano`) | notes=22, vel=55..109, rolled=2 | `L4290-L4299` |
-| Piano / Keys | `my_ballad_beat` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=867, vel=11..96, pedal=73, rolled=21 | `L4434-L4508` |
-| Piano / Keys | `solo guitar template 1` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=217, vel=32..90, pedal=21 | `L5413-L5429` |
-| Other | `Dare to Be Stupid-synth wave template` | `song.mid` | `Xylophon` (`xylophone`) | notes=159, vel=84..101 | `L324-L1288` |
-| Other | `Dare to Be Stupid-synth wave template` | `song.mid` | `Bright FX` (`program_100`) | notes=62, vel=85..85 | `L324-L1288` |
-| Other | `Dreams-disco template` | `Dreams.mid` | `SYN STR 2` (`program_51`) | notes=261, vel=70..70 | `L1450-L2183` |
-| Other | `Dreams-disco template` | `Dreams.mid` | `TROMBONE` (`trombone`) | notes=296, vel=84..123, bent=4 | `L1450-L2183` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_22` (`mutedtrumpet`) | notes=160, vel=27..121, bent=2, rolled=1 | `L2192-L3156` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_23` (`mutedtrumpet`) | notes=180, vel=17..94, bent=2, rolled=1 | `L2192-L3156` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_24` (`mutedtrumpet`) | notes=153, vel=17..94, bent=2, rolled=1 | `L2192-L3156` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_25` (`mutedtrumpet`) | notes=172, vel=17..94, bent=2, rolled=1 | `L2192-L3156` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_26` (`trombone`) | notes=202, vel=17..93, bent=2, rolled=1 | `L2192-L3156` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_27` (`trombone`) | notes=187, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_28` (`trombone`) | notes=176, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
-| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_29` (`trombone`) | notes=195, vel=17..86, bent=1, rolled=1 | `L2192-L3156` |
-| Other | `rock template` | `song.mid` | `R` (`vibraphone`) | notes=387, vel=48..127 | `L4613-L5353` |
-| Other | `rock template` | `song.mid` | `_` (`program_100`) | notes=21, vel=91..118 | `L4613-L5353` |
+| Drums / Percussion | `Come Take My Hand-techno template` | `song.mid` | `Track_0` (`drums`) | notes=10295, vel=1..127 | `L143-L316` |
+| Drums / Percussion | `Dare to Be Stupid-synth wave template` | `song.mid` | `Percussion` (`drums`) | notes=1014, vel=51..102 | `L326-L1290` |
+| Drums / Percussion | `Dare to Be Stupid-synth wave template` | `song.mid` | `ReversCym` (`reversecymbal`) | notes=2, vel=85..85 | `L326-L1290` |
+| Drums / Percussion | `Don't Stop 'Til You Get Enough` | `song.mid` | `Don't Stop 'Til...` (`drums`) | notes=9783, vel=45..127, pedal=77, bend=1536 | `L1301-L1443` |
+| Drums / Percussion | `Dreams-disco template` | `Dreams.mid` | `REVERSCYMB` (`reversecymbal`) | notes=1, vel=89..89 | `L1452-L2185` |
+| Drums / Percussion | `Dreams-disco template` | `Dreams.mid` | `DRUMS` (`drums`) | notes=3232, vel=35..127 | `L1452-L2185` |
+| Drums / Percussion | `Dreams-disco template` | `Dreams.mid` | `DRUMS` (`steelguitar`) | notes=480, vel=50..80 | `L1452-L2185` |
+| Drums / Percussion | `Have a Nice Day-jazz template` | `song.mid` | `Track_14` (`drums`) | notes=1171, vel=1..126 | `L2194-L3158` |
+| Drums / Percussion | `Michael_Jackson disco` | `drum-ROOM.mid` | `drum-ROOM` (`piano`) | notes=631, vel=45..110 | `L3335-L3388` |
+| Drums / Percussion | `ballad song template` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=1258, vel=21..126 | `L3591-L3642` |
+| Drums / Percussion | `ballad song template` | `roll cymbal-DANCE.mid` | `roll cymbal-DANCE` (`piano`) | notes=6, vel=81..103 | `L3807-L3817` |
+| Drums / Percussion | `drum fill template1` | `fill_1.mid` | `BassMidiVsti` (`piano`) | notes=12, vel=56..116 | `L3924-L3931` |
+| Drums / Percussion | `drum fill template1` | `fill_2.mid` | `BassMidiVsti` (`piano`) | notes=13, vel=66..106, rolled=1 | `L3932-L3939` |
+| Drums / Percussion | `drum fill template1` | `fill_3.mid` | `BassMidiVsti` (`piano`) | notes=20, vel=66..116, rolled=2 | `L3940-L3948` |
+| Drums / Percussion | `drum fill template1` | `fill_4.mid` | `BassMidiVsti` (`piano`) | notes=27, vel=26..106 | `L3949-L3955` |
+| Drums / Percussion | `hoa va vay` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=235, vel=5..119 | `L4111-L4136` |
+| Drums / Percussion | `my_ballad_beat` | `drum.mid` | `drum` (`piano`) | notes=833, vel=13..126 | `L4385-L4419` |
+| Drums / Percussion | `rock template` | `song.mid` | `E` (`drums`) | notes=2454, vel=20..127 | `L4727-L5467` |
+| Drums / Percussion | `solo guitar template 1` | `drum-STANDARD 1.mid` | `drum-STANDARD 1` (`piano`) | notes=204, vel=32..116 | `L5492-L5508` |
+| Bass | `Dare to Be Stupid-synth wave template` | `song.mid` | `SynBass1` (`synthbass`) | notes=729, vel=75..106 | `L326-L1290` |
+| Bass | `Dreams-disco template` | `Dreams.mid` | `SYN BASS 1` (`synthbass`) | notes=648, vel=104..125 | `L1452-L2185` |
+| Bass | `Have a Nice Day-jazz template` | `song.mid` | `Track_15` (`acousticbass`) | notes=499, vel=40..110 | `L2194-L3158` |
+| Bass | `Michael_Jackson disco` | `bass-Synth Bass 1.mid` | `bass-Synth Bass 1` (`piano`) | notes=316, vel=73..103 | `L3243-L3291` |
+| Bass | `ballad song template` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=386, vel=32..101, bent=19 | `L3518-L3573` |
+| Bass | `hoa va vay` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=97, vel=65..103, bent=6 | `L4076-L4098` |
+| Bass | `my_ballad_beat` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=206, vel=42..98, bent=14 | `L4343-L4384` |
+| Bass | `rock template` | `song.mid` | `T` (`pickbass`) | notes=435, vel=32..95, bent=371 | `L4727-L5467` |
+| Bass | `solo guitar template 1` | `bass-MM JZ.F_0_33.mid` | `bass-MM JZ.F_0_33` (`piano`) | notes=62, vel=58..99, bent=4 | `L5476-L5491` |
+| Guitar / Plucked | `Dare to Be Stupid-synth wave template` | `song.mid` | `GtrOverdrv` (`odguitar`) | notes=1149, vel=54..102 | `L326-L1290` |
+| Guitar / Plucked | `Dare to Be Stupid-synth wave template` | `song.mid` | `GtrSteel` (`steelguitar`) | notes=48, vel=110..110 | `L326-L1290` |
+| Guitar / Plucked | `Michael_Jackson disco` | `guitar funky.mid` | `guitar funky` (`piano`) | notes=229, vel=40..97 | `L3389-L3400` |
+| Guitar / Plucked | `ballad song template` | `guitar lead-Overdrive Guitar.mid` | `guitar lead-Overdrive Guitar` (`piano`) | notes=146, vel=59..97, pedal=1, bent=37, rolled=13 | `L3643-L3669` |
+| Guitar / Plucked | `ballad song template` | `guitar_acoustic-Steel String Guitar.mid` | `guitar_acoustic-Steel String Guitar` (`piano`) | notes=920, vel=9..97, pedal=80 | `L3670-L3722` |
+| Guitar / Plucked | `hoa va vay` | `guitar lead-Overdrive Guitar.mid` | `guitar lead-Overdrive Guitar` (`piano`) | notes=17, vel=87..101, bent=11 | `L4171-L4181` |
+| Guitar / Plucked | `hoa va vay` | `guitar-Steel Guitar.mid` | `guitar-Steel Guitar` (`piano`) | notes=199, vel=38..95, pedal=29 | `L4182-L4199` |
+| Guitar / Plucked | `my_ballad_beat` | `acoustic_guitar-Steel Guitar.mid` | `acoustic_guitar-Steel Guitar` (`piano`) | notes=339, vel=32..96, pedal=34 | `L4310-L4342` |
+| Guitar / Plucked | `my_ballad_beat` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=106, vel=53..100, bent=29, rolled=12 | `L4420-L4435` |
+| Guitar / Plucked | `rock template` | `song.mid` | `I` (`distguitar`) | notes=879, vel=19..118, bent=274, rolled=165 | `L4727-L5467` |
+| Guitar / Plucked | `rock template` | `song.mid` | `E` (`odguitar`) | notes=189, vel=32..127, bent=89, rolled=5 | `L4727-L5467` |
+| Guitar / Plucked | `rock template` | `song.mid` | `V` (`odguitar`) | notes=295, vel=79..116 | `L4727-L5467` |
+| Guitar / Plucked | `rock template` | `song.mid` | `E` (`mutedguitar`) | notes=324, vel=40..118 | `L4727-L5467` |
+| Guitar / Plucked | `solo guitar template 1` | `guitar_lead-Les Sus_0_30.mid` | `guitar_lead-Les Sus_0_30` (`piano`) | notes=71, vel=62..103, bent=24 | `L5509-L5526` |
+| Strings / Pad | `Dare to Be Stupid-synth wave template` | `song.mid` | `ChoirAahs` (`choir`) | notes=350, vel=114..114 | `L326-L1290` |
+| Strings / Pad | `Dare to Be Stupid-synth wave template` | `song.mid` | `OrchHit` (`orchhit`) | notes=5, vel=91..91 | `L326-L1290` |
+| Strings / Pad | `Dreams-disco template` | `Dreams.mid` | `TREMOLOSTR` (`tremolostrings`) | notes=184, vel=65..65 | `L1452-L2185` |
+| Strings / Pad | `Michael_Jackson disco` | `Strings.mid` | `Strings` (`piano`) | notes=246, vel=57..105 | `L3205-L3242` |
+| Strings / Pad | `ballad song template` | `pad-Warm Pad.mid` | `pad-Warm Pad` (`piano`) | notes=13, vel=37..90, pedal=4 | `L3723-L3733` |
+| Strings / Pad | `ballad song template` | `string cord-Strings snail.mid` | `string cord-Strings snail` (`piano`) | notes=849, vel=41..111, pedal=72 | `L3818-L3873` |
+| Strings / Pad | `ballad song template` | `string solo-Strings snail.mid` | `string solo-Strings snail` (`piano`) | notes=132, vel=51..101, pedal=1 | `L3874-L3915` |
+| Strings / Pad | `hoa va vay` | `string solo-Strings snail.mid` | `string solo-Strings snail` (`piano`) | notes=76, vel=68..106 | `L4234-L4258` |
+| Strings / Pad | `hoa va vay` | `string_cord.mid` | `string_cord` (`piano`) | notes=34, vel=84..108, pedal=1 | `L4259-L4265` |
+| Strings / Pad | `hoa va vay` | `string_cord2.mid` | `string_cord` (`piano`) | notes=127, vel=38..87, pedal=29, rolled=9 | `L4266-L4291` |
+| Strings / Pad | `my_ballad_beat` | `string cord-Strings slow.mid` | `string cord-Strings slow` (`piano`) | notes=286, vel=31..103, pedal=27 | `L4511-L4559` |
+| Strings / Pad | `my_ballad_beat` | `string solo-Strings slow.mid` | `string solo-Strings slow` (`piano`) | notes=161, vel=46..109, rolled=8 | `L4560-L4602` |
+| Strings / Pad | `solo guitar template 1` | `string-Strings snail.mid` | `string-Strings snail` (`piano`) | notes=119, vel=54..97, pedal=21 | `L5544-L5559` |
+| Synth / Lead | `Dare to Be Stupid-synth wave template` | `song.mid` | `PolySynth` (`polysynth`) | notes=1006, vel=49..84 | `L326-L1290` |
+| Synth / Lead | `Dare to Be Stupid-synth wave template` | `song.mid` | `SaxTenor (melody)` (`tenorsax`) | notes=466, vel=127..127 | `L326-L1290` |
+| Synth / Lead | `Dreams-disco template` | `Dreams.mid` | `SAW WAVE` (`sawlead`) | notes=606, vel=2..95 | `L1452-L2185` |
+| Synth / Lead | `Dreams-disco template` | `Dreams.mid` | `SAW WAVE` (`sawlead`) | notes=1616, vel=82..95 | `L1452-L2185` |
+| Synth / Lead | `Dreams-disco template` | `Dreams.mid` | `SAW WAVE` (`sawlead`) | notes=184, vel=58..58 | `L1452-L2185` |
+| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_17` (`sax`) | notes=209, vel=17..93, bent=3, rolled=3 | `L2194-L3158` |
+| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_18` (`sax`) | notes=97, vel=17..86, bent=1, rolled=1 | `L2194-L3158` |
+| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_19` (`tenorsax`) | notes=203, vel=17..88, bent=1, rolled=3 | `L2194-L3158` |
+| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_20` (`tenorsax`) | notes=80, vel=17..86, bent=1, rolled=1 | `L2194-L3158` |
+| Synth / Lead | `Have a Nice Day-jazz template` | `song.mid` | `Track_21` (`barisax`) | notes=112, vel=17..86, bent=1, rolled=1 | `L2194-L3158` |
+| Synth / Lead | `Michael_Jackson disco` | `brass.mid` | `brass` (`piano`) | notes=23, vel=21..96 | `L3325-L3334` |
+| Synth / Lead | `Michael_Jackson disco` | `melody.mid` | `melody` (`piano`) | notes=170, vel=36..106, bent=46 | `L3401-L3438` |
+| Synth / Lead | `Michael_Jackson disco` | `synth-Saw Wave.mid` | `synth-Saw Wave` (`piano`) | notes=38, vel=62..95, pedal=16 | `L3454-L3466` |
+| Synth / Lead | `ballad song template` | `brass.mid` | `brass` (`piano`) | notes=216, vel=53..97 | `L3574-L3590` |
+| Synth / Lead | `gian khong li gio` | `melody-VivesPS06.mid` | `melody-VivesPS06` (`piano`) | notes=151, vel=21..97 | `L3969-L4005` |
+| Synth / Lead | `hoa va vay` | `Flute.mid` | `Flute` (`piano`) | notes=36, vel=46..98, rolled=1 | `L4064-L4075` |
+| Synth / Lead | `hoa va vay` | `brass.mid` | `brass` (`piano`) | notes=34, vel=77..101 | `L4099-L4110` |
+| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=294, vel=4..108, rolled=70 | `L4727-L5467` |
+| Synth / Lead | `rock template` | `song.mid` | `R` (`polysynth`) | notes=215, vel=67..102 | `L4727-L5467` |
+| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `PianoElec` (`program_2`) | notes=1199, vel=84..106 | `L326-L1290` |
+| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `Dare To Be Stupid` (`piano`) | notes=2, vel=59..59 | `L326-L1290` |
+| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `"Weird Al" Yankovic` (`piano`) | notes=2, vel=59..59 | `L326-L1290` |
+| Piano / Keys | `Dare to Be Stupid-synth wave template` | `song.mid` | `mrdata@primenet.com` (`piano`) | notes=2, vel=59..59 | `L326-L1290` |
+| Piano / Keys | `Have a Nice Day-jazz template` | `song.mid` | `Track_16` (`piano`) | notes=857, vel=41..115, pedal=1, rolled=145 | `L2194-L3158` |
+| Piano / Keys | `Michael_Jackson disco` | `Brightness.mid` | `Brightness` (`piano`) | notes=176, vel=68..101 | `L3168-L3204` |
+| Piano / Keys | `Michael_Jackson disco` | `bogo-ROOM.mid` | `bogo-ROOM` (`piano`) | notes=224, vel=75..104 | `L3292-L3324` |
+| Piano / Keys | `Michael_Jackson disco` | `piano-Legend EP 2.mid` | `piano-Legend EP 2` (`piano`) | notes=74, vel=54..93, pedal=16 | `L3439-L3453` |
+| Piano / Keys | `ballad song template` | `Concert Timpani.mid` | `Concert Timpani` (`piano`) | notes=102, vel=35..114, rolled=17 | `L3503-L3517` |
+| Piano / Keys | `ballad song template` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=1231, vel=21..96, pedal=130, rolled=7 | `L3734-L3806` |
+| Piano / Keys | `gian khong li gio` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=474, vel=31..90, pedal=68 | `L4006-L4055` |
+| Piano / Keys | `hoa va vay` | `e piano.mid` | `e piano` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4137-L4170` |
+| Piano / Keys | `hoa va vay` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=442, vel=31..94, pedal=49, rolled=5 | `L4200-L4233` |
+| Piano / Keys | `hoa va vay` | `tivani.mid` | `tivani` (`piano`) | notes=22, vel=55..109, rolled=2 | `L4292-L4301` |
+| Piano / Keys | `my_ballad_beat` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=867, vel=11..96, pedal=73, rolled=21 | `L4436-L4510` |
+| Piano / Keys | `piano template` | `piano.mid` | `piano` (`piano`) | notes=700, vel=10..127, pedal=110, rolled=27 | `L4611-L4714` |
+| Piano / Keys | `solo guitar template 1` | `piano-Steinway D.mid` | `piano-Steinway D` (`piano`) | notes=217, vel=32..90, pedal=21 | `L5527-L5543` |
+| Other | `Dare to Be Stupid-synth wave template` | `song.mid` | `Xylophon` (`xylophone`) | notes=159, vel=84..101 | `L326-L1290` |
+| Other | `Dare to Be Stupid-synth wave template` | `song.mid` | `Bright FX` (`program_100`) | notes=62, vel=85..85 | `L326-L1290` |
+| Other | `Dreams-disco template` | `Dreams.mid` | `SYN STR 2` (`program_51`) | notes=261, vel=70..70 | `L1452-L2185` |
+| Other | `Dreams-disco template` | `Dreams.mid` | `TROMBONE` (`trombone`) | notes=296, vel=84..123, bent=4 | `L1452-L2185` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_22` (`mutedtrumpet`) | notes=160, vel=27..121, bent=2, rolled=1 | `L2194-L3158` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_23` (`mutedtrumpet`) | notes=180, vel=17..94, bent=2, rolled=1 | `L2194-L3158` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_24` (`mutedtrumpet`) | notes=153, vel=17..94, bent=2, rolled=1 | `L2194-L3158` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_25` (`mutedtrumpet`) | notes=172, vel=17..94, bent=2, rolled=1 | `L2194-L3158` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_26` (`trombone`) | notes=202, vel=17..93, bent=2, rolled=1 | `L2194-L3158` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_27` (`trombone`) | notes=187, vel=17..86, bent=1, rolled=1 | `L2194-L3158` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_28` (`trombone`) | notes=176, vel=17..86, bent=1, rolled=1 | `L2194-L3158` |
+| Other | `Have a Nice Day-jazz template` | `song.mid` | `Track_29` (`trombone`) | notes=195, vel=17..86, bent=1, rolled=1 | `L2194-L3158` |
+| Other | `rock template` | `song.mid` | `R` (`vibraphone`) | notes=387, vel=48..127 | `L4727-L5467` |
+| Other | `rock template` | `song.mid` | `_` (`program_100`) | notes=21, vel=91..118 | `L4727-L5467` |
 
 ---
 
@@ -4598,6 +4600,118 @@ This is a pop ballad project with a deeply melancholic mood; the chords lean tow
     - Bar 58 (228.0..232.0): @230.4135 D#5(d=0.5396,v=87) | @230.9365 F#5(d=0.5583,v=90) | @231.4677 G#5(d=0.5271,v=90) | @231.9656 A#5(d=2.05,v=90)
     - Bar 59 (232.0..236.0): @234.0042 G#5(d=0.9021,v=91) | @234.8969 F6(d=0.8927,v=87) | @235.6833 E6(d=0.1354,v=71) | @235.8156 D#6(d=0.2427,v=89) | @235.9948 C#6(d=3.3854,v=96)
     - Bar 60 (236.0..240.0): @239.2156 G#5(d=0.2354,v=51) | @239.3219 A5(d=0.1313,v=80) | @239.4437 A#5(d=0.5865,v=93) | @239.975 G5(d=4.0052,v=78)
+
+## [MIDI Project] `piano template`
+
+### Project README (`piano template/readme.md`)
+```markdown
+This is a piano template for ballad accompaniment.
+```
+
+### File: `piano.mid` (`piano template/piano.mid`) — BPM: **67.0** | Time: **2/4** | Length: **112.97 bars** (225.944 beats)
+- **Track `piano`** (ch=0, prog=0:piano, notes=700, vel=10..127 avg 54.8 std 16.2, ghost<60=66.0%, micro_offset=0.0076b, avg_notes/bar=7.1)
+  - Pedal CC64: 110 lần (giữ TB 1.92 beats; đánh dấu `ped` trên nốt)
+  - Bars nhiều hoạt động / Fill gợi ý: [27, 35, 53, 69, 98, 100]
+  - Range: C2..C7 | Key ước lượng: C minor | Chords: rolled=27, block=83
+  - **All Notes (700)**:
+    - Bar 9 (16.0..18.0): @17.7698 C3(d=1.7688,v=45,ped) | @17.8365 D4(d=0.5229,v=40,ped) | @17.8646 G3(d=1.674,v=40,ped) | @17.9083 D#4(d=0.4521,v=55,ped) | @17.924 A#3(d=1.4854,v=37,ped) | @17.9771 A#4(d=0.3063,v=55,ped) | @17.9958 G4(d=0.2792,v=36,ped)
+    - Bar 10 (18.0..20.0): @19.8854 D4(d=0.5198,v=32,ped) | @19.9573 F4(d=0.4698,v=36,ped)
+    - Bar 11 (20.0..22.0): @20.0 A#2(d=1.3865,v=41,ped) | @20.0458 A#4(d=0.2969,v=47,ped) | @20.5 G3(d=0.5219,v=32,ped) | @20.75 D4(d=0.35,v=39,ped) | @21.0 D5(d=0.2167,v=37,ped) | @21.25 G3(d=0.1135,v=55,ped) | @21.8927 D#4(d=0.4938,v=37,ped) | @21.9729 G4(d=0.3958,v=44,ped)
+    - Bar 12 (22.0..24.0): @22.0 G#2(d=1.3594,v=44,ped) | @22.0 C5(d=0.2927,v=56,ped) | @22.5 D#3(d=0.4917,v=31,ped) | @23.0 C5(d=0.1615,v=52,ped) | @23.9719 A#4(d=0.4313,v=46,ped) | @23.974 G4(d=0.3708,v=44,ped)
+    - Bar 13 (24.0..26.0): @24.0 D#3(d=1.699,v=34,ped) | @24.0 D#4(d=0.3365,v=44,ped) | @24.0 F4(d=0.4083,v=37,ped) | @24.5 A#3(d=0.726,v=36,ped) | @24.75 D#4(d=0.3833,v=37,ped) | @25.25 A#4(d=0.1406,v=79,ped)
+    - Bar 14 (26.0..28.0): @26.0 F3(d=1.0437,v=38,ped) | @26.0 D#4(d=0.451,v=39,ped) | @26.0 G#4(d=0.4844,v=36,ped) | @26.0 C5(d=0.4646,v=40,ped) | @26.5 C4(d=0.5177,v=39,ped) | @27.0 C5(d=0.1156,v=68,ped)
+    - Bar 15 (28.0..30.0): @28.0 C3(d=1.3958,v=41,ped) | @28.0 C4(d=0.4229,v=46,ped) | @28.0 D#4(d=0.4688,v=48,ped) | @28.0 G4(d=0.5521,v=45,ped) | @28.5 G3(d=0.7854,v=38,ped) | @28.75 D4(d=0.5396,v=61,ped) | @29.25 D#4(d=0.2854,v=81,ped)
+    - Bar 16 (30.0..32.0): @30.0 G3(d=1.1385,v=54,ped) | @30.5 C4(d=0.1115,v=22,ped) | @30.75 D4(d=0.5427,v=66,ped)
+    - Bar 17 (32.0..34.0): @32.0 G3(d=1.6385,v=47,ped) | @32.0 B3(d=0.6073,v=47,ped) | @32.0 D4(d=0.3865,v=52,ped) | @32.75 C4(d=0.6229,v=37,ped) | @33.25 D4(d=0.3042,v=42,ped)
+    - Bar 18 (34.0..36.0): @34.0 C3(d=1.6896,v=52,ped) | @34.0 D#4(d=0.2323,v=48,ped) | @34.5 G3(d=0.7,v=35,ped) | @35.0 D#4(d=0.4031,v=41,ped) | @35.5 G3(d=0.4927,v=44,ped)
+    - Bar 19 (36.0..38.0): @36.0 A#2(d=1.6865,v=50,ped) | @36.0 D4(d=0.7229,v=44,ped) | @36.0 A#4(d=0.1219,v=32,ped) | @36.5 G3(d=0.4948,v=39,ped) | @37.0 D4(d=0.15,v=40,ped) | @37.0 F4(d=0.2604,v=48,ped) | @37.0 A#4(d=0.1427,v=59,ped) | @37.25 G3(d=0.349,v=52,ped) | @37.5 D5(d=0.1313,v=50,ped)
+    - Bar 20 (38.0..40.0): @38.0 G#2(d=1.3448,v=40,ped) | @38.0 D#4(d=0.5938,v=61,ped) | @38.0 G4(d=0.451,v=68,ped) | @38.0 C5(d=0.1156,v=30,ped) | @38.5 D#3(d=0.5646,v=34,ped) | @39.0 D#4(d=0.1271,v=35,ped) | @39.0 D#5(d=0.125,v=61,ped)
+    - Bar 21 (40.0..42.0): @40.0 D#3(d=1.7437,v=46,ped) | @40.0 D#4(d=0.3552,v=41,ped) | @40.0 F4(d=0.3812,v=35,ped) | @40.0 G4(d=0.4062,v=43,ped) | @40.0 A#4(d=0.3969,v=47,ped) | @40.5 A#3(d=0.3,v=29,ped) | @40.75 D#4(d=0.5896,v=46,ped) | @41.0 A#3(d=0.1812,v=37,ped) | @41.25 A#4(d=0.2062,v=81,ped)
+    - Bar 22 (42.0..44.0): @42.0 F3(d=1.0385,v=37,ped) | @42.0 D#4(d=0.4469,v=44,ped) | @42.0 G#4(d=0.4542,v=48,ped) | @42.0 C5(d=0.426,v=46,ped) | @42.5 C4(d=0.5156,v=41,ped) | @43.0 D#4(d=0.1427,v=54,ped) | @43.0 C5(d=0.125,v=56,ped)
+    - Bar 23 (44.0..46.0): @44.0 C3(d=1.6552,v=44,ped) | @44.0 D#4(d=0.3469,v=32,ped) | @44.0 C5(d=0.5021,v=42,ped) | @44.5 G3(d=0.5073,v=28,ped) | @45.0 C5(d=0.1125,v=51,ped)
+    - Bar 24 (46.0..48.0): @46.0 G3(d=1.6938,v=44,ped) | @47.0 B3(d=0.5719,v=69,ped) | @47.5 C4(d=0.476,v=37,ped)
+    - Bar 25 (48.0..50.0): @48.0 G3(d=0.3667,v=68,ped) | @48.0 C4(d=0.3563,v=53,ped) | @48.0 D4(d=0.3729,v=61,ped) | @48.5 G3(d=0.2542,v=40,ped) | @49.0 G3(d=0.1958,v=61,ped) | @49.0 B3(d=0.275,v=51,ped) | @49.0 D4(d=0.1896,v=55,ped) | @49.9 D#4(d=0.5708,v=46,ped)
+    - Bar 26 (50.0..52.0): @50.001 C3(d=1.7625,v=55,ped) | @50.0323 G4(d=0.5479,v=41,ped) | @50.1354 C5(d=0.2385,v=56,ped) | @50.5 G3(d=0.3063,v=52,ped) | @50.75 D#4(d=0.1573,v=35,ped) | @50.75 G4(d=0.1365,v=56,ped) | @50.75 D#5(d=0.2906,v=60,ped) | @51.25 G3(d=0.1552,v=48,ped) | @51.5 D#4(d=0.2125,v=61,ped)
+    - Bar 27 (52.0..54.0): @52.0 A#2(d=1.5781,v=60,ped) | @52.0 D4(d=0.3302,v=55,ped) | @52.0 G4(d=0.3333,v=47,ped) | @52.0 A#4(d=0.2969,v=81,ped) | @52.5 G3(d=0.199,v=52,ped) | @52.75 D5(d=0.1792,v=59,ped) | @53.0 G3(d=0.2302,v=52,ped) | @53.25 D4(d=0.1479,v=49,ped) | @53.25 G4(d=0.176,v=54,ped) | @53.5 G3(d=0.0844,v=53,ped) | @53.825 D#4(d=0.5229,v=30,ped) | @53.9042 G4(d=0.4813,v=84,ped) | @53.9906 C5(d=0.2708,v=93,ped)
+    - Bar 28 (54.0..56.0): @54.0 G#2(d=1.3969,v=47,ped) | @54.5 D#3(d=0.7427,v=52,ped) | @54.75 D#4(d=0.1948,v=47,ped) | @54.75 G4(d=0.1938,v=41,ped) | @54.75 D#5(d=0.2188,v=50,ped) | @55.0 G#3(d=0.4292,v=65,ped) | @55.25 D#4(d=0.1323,v=74,ped)
+    - Bar 29 (56.0..58.0): @56.0 D#3(d=0.6719,v=65,ped) | @56.0 D#4(d=0.4437,v=62,ped) | @56.0 F4(d=0.4375,v=59,ped) | @56.0 G4(d=0.4531,v=63,ped) | @56.0 A#4(d=0.6302,v=56,ped) | @56.5 A#3(d=0.1177,v=56,ped) | @57.0 D3(d=0.6177,v=57,ped) | @57.0 D4(d=0.2271,v=56,ped) | @57.0 F4(d=0.2417,v=52,ped) | @57.0 A#4(d=0.199,v=61,ped)
+    - Bar 30 (58.0..60.0): @58.0 F3(d=1.574,v=57,ped) | @58.0 D#4(d=0.275,v=48,ped) | @58.0 G#4(d=0.3031,v=47,ped) | @58.0 C5(d=0.2094,v=55) | @58.5 C4(d=0.1896,v=37,ped) | @58.75 D#5(d=0.1656,v=61,ped) | @59.0 C4(d=0.2521,v=50,ped) | @59.25 D#4(d=0.1885,v=65,ped) | @59.5 C4(d=0.099,v=53,ped)
+    - Bar 31 (60.0..62.0): @60.0 C#3(d=1.5594,v=65,ped) | @60.0 C#4(d=0.4156,v=79,ped) | @60.0 F4(d=0.3771,v=82,ped) | @60.0 G#4(d=0.3573,v=65,ped) | @60.5 G#3(d=0.3021,v=63,ped) | @60.75 C#4(d=0.1635,v=95,ped) | @61.0 G#3(d=0.2521,v=44,ped) | @61.25 C#4(d=0.0625,v=52,ped) | @61.25 F4(d=0.125,v=63,ped)
+    - Bar 32 (62.0..64.0): @62.0 G3(d=0.4656,v=77,ped) | @62.0 G4(d=0.5104,v=36,ped) | @62.0 C5(d=0.5208,v=59,ped) | @62.0 D5(d=0.5177,v=57,ped) | @63.0 G4(d=0.2812,v=52,ped) | @63.0 C5(d=0.3031,v=61,ped) | @63.0 D5(d=0.301,v=56,ped) | @63.5 G2(d=0.4427,v=97,ped) | @63.5 G4(d=0.524,v=83,ped) | @63.5 B4(d=0.5958,v=96,ped)
+    - Bar 33 (64.0..66.0): @64.25 G2(d=0.3365,v=64,ped) | @64.5 G2(d=0.1812,v=56,ped) | @64.5 G4(d=0.3865,v=51,ped) | @64.5 B4(d=0.6917,v=68,ped) | @65.0 C5(d=0.4823,v=79,ped) | @65.5 D5(d=0.0948,v=87,ped) | @65.9062 G4(d=0.4052,v=35,ped) | @65.9333 C5(d=0.426,v=71,ped) | @65.9844 D#5(d=0.3146,v=61,ped)
+    - Bar 34 (66.0..68.0): @66.0 C3(d=1.7188,v=68,ped) | @66.25 G3(d=0.449,v=66,ped) | @66.5 G4(d=0.5,v=59,ped) | @66.75 C5(d=0.2479,v=51,ped) | @66.75 D#5(d=0.1406,v=31,ped) | @66.75 G5(d=0.1198,v=46,ped) | @67.0 G3(d=0.5521,v=83,ped) | @67.25 G4(d=0.224,v=82,ped) | @67.5 G3(d=0.1375,v=55,ped)
+    - Bar 35 (68.0..70.0): @68.0 A#2(d=1.3146,v=72,ped) | @68.0 F4(d=0.5792,v=56,ped) | @68.0 A#4(d=0.3927,v=69,ped) | @68.0 D5(d=0.3573,v=63,ped) | @68.5 G3(d=0.2833,v=52,ped) | @68.75 F4(d=0.1094,v=22,ped) | @68.75 A#4(d=0.1365,v=43,ped) | @68.75 D5(d=0.125,v=55,ped) | @68.75 F5(d=0.1531,v=67,ped) | @69.0 G3(d=0.325,v=62,ped) | @69.25 F4(d=0.0917,v=62,ped) | @69.25 A#4(d=0.0563,v=54,ped)
+    - Bar 36 (70.0..72.0): @70.0 G#2(d=1.6354,v=68,ped) | @70.25 D#3(d=0.5927,v=52,ped) | @70.25 D#4(d=0.3271,v=29,ped) | @70.75 D#4(d=0.1469,v=61,ped) | @70.75 G4(d=0.1333,v=90,ped) | @70.75 C5(d=0.1625,v=72,ped) | @71.0 D#3(d=0.525,v=37,ped) | @71.25 D#4(d=0.1771,v=59,ped) | @71.5 C5(d=0.076,v=66,ped)
+    - Bar 37 (72.0..74.0): @72.0 D#3(d=1.0562,v=72,ped) | @72.0 D#4(d=0.3323,v=55,ped) | @72.0 F4(d=0.3292,v=55,ped) | @72.0 G4(d=0.3958,v=66,ped) | @72.0 A#4(d=0.4021,v=90,ped) | @72.5 A#3(d=0.3208,v=51,ped) | @72.75 D#4(d=0.2229,v=76,ped) | @73.25 D3(d=0.3063,v=64,ped) | @73.25 D4(d=0.201,v=62) | @73.25 F4(d=0.225,v=46,ped) | @73.25 A#4(d=0.1729,v=61)
+    - Bar 38 (74.0..76.0): @74.0 F3(d=1.2594,v=50,ped) | @74.0 D#4(d=0.4437,v=56,ped) | @74.0 G#4(d=0.5031,v=59,ped) | @74.0 C5(d=0.4094,v=56,ped) | @74.5 C4(d=0.2365,v=45,ped) | @74.75 D#5(d=0.1583,v=63,ped) | @75.0 C4(d=0.2729,v=50,ped) | @75.25 D#4(d=0.1719,v=68,ped)
+    - Bar 39 (76.0..78.0): @76.0 C#3(d=1.5719,v=54,ped) | @76.0 C#4(d=0.3885,v=80,ped) | @76.0 F4(d=0.0354,v=65,ped) | @76.0 F4(d=0.2635,v=31,ped) | @76.0 G#4(d=0.3375,v=61,ped) | @76.5 G#3(d=0.4927,v=48,ped) | @77.0 C#4(d=0.1906,v=52,ped)
+    - Bar 40 (78.0..80.0): @78.0 G3(d=0.5021,v=89,ped) | @78.0 G4(d=0.5969,v=63,ped) | @78.0 C5(d=0.5865,v=64,ped) | @78.0 D5(d=0.5844,v=66,ped) | @78.75 G3(d=0.351,v=77,ped) | @79.0 G4(d=0.1656,v=65,ped) | @79.0 C5(d=0.1625,v=64,ped) | @79.0 D5(d=0.1458,v=56,ped) | @79.5 G3(d=0.4385,v=86,ped) | @79.5 G4(d=0.351,v=69,ped) | @79.5 B4(d=1.149,v=91,ped)
+    - Bar 41 (80.0..82.0): @80.5 G3(d=0.224,v=51,ped) | @81.0 B4(d=0.476,v=96,ped) | @81.5 C5(d=0.9719,v=69,ped)
+    - Bar 42 (82.0..84.0): @82.0 C4(d=2.1208,v=44,ped) | @82.5 G4(d=0.625,v=87,ped) | @83.0 C5(d=0.6115,v=55,ped) | @83.0 F5(d=0.449,v=60,ped) | @83.0 G5(d=0.649,v=56,ped) | @83.5 G4(d=0.6,v=45,ped)
+    - Bar 43 (84.0..86.0): @84.0 C5(d=0.35,v=45,ped) | @84.0 E5(d=0.2417,v=56,ped) | @84.0 G5(d=0.1635,v=35,ped) | @85.8927 C5(d=0.8146,v=35,ped) | @85.9688 D#5(d=0.6052,v=41,ped)
+    - Bar 44 (86.0..88.0): @86.0 G#3(d=1.6458,v=46,ped) | @86.0646 G5(d=0.3219,v=47,ped) | @86.5 D#4(d=0.5458,v=42,ped) | @87.0 G5(d=0.3708,v=87,ped) | @87.5 D#4(d=0.2031,v=38,ped) | @87.9313 A#4(d=0.7615,v=56,ped) | @87.9958 D5(d=0.5646,v=41,ped)
+    - Bar 45 (88.0..90.0): @88.0 G#3(d=1.3354,v=43,ped) | @88.0 F5(d=0.6125,v=41,ped)
+    - Bar 46 (90.0..92.0): @90.0 G3(d=1.5188,v=55,ped) | @90.0 D#5(d=0.5823,v=50,ped) | @90.5 D4(d=0.9938,v=40,ped) | @91.0 D#5(d=0.5573,v=68,ped) | @91.5 F5(d=0.1583,v=52,ped)
+    - Bar 47 (92.0..94.0): @92.0 C4(d=0.6833,v=42,ped) | @92.0 A#4(d=0.2687,v=48,ped) | @92.0 G5(d=0.2771,v=61,ped) | @93.75 G5(d=0.1896,v=40,ped) | @93.8677 F5(d=0.2292,v=56,ped) | @93.9375 D#5(d=0.1792,v=40,ped)
+    - Bar 48 (94.0..96.0): @94.0 G#3(d=1.7583,v=47,ped) | @94.0 C5(d=0.9573,v=62,ped) | @94.5 D#4(d=1.1635,v=40,ped) | @95.0 D#5(d=0.5052,v=48,ped) | @95.5 G5(d=0.1094,v=66,ped) | @95.8104 A#4(d=1.2417,v=36,ped) | @95.899 D5(d=0.7073,v=48,ped) | @95.9792 F5(d=0.4427,v=47,ped)
+    - Bar 49 (96.0..98.0): @96.0 A#3(d=1.6177,v=47,ped) | @96.5 F4(d=0.4719,v=34,ped) | @97.0 A#5(d=0.1812,v=59,ped) | @97.5 F4(d=0.1406,v=34,ped)
+    - Bar 50 (98.0..100.0): @98.0 C4(d=1.8885,v=49,ped) | @98.0 A#4(d=0.8698,v=49,ped) | @98.0 F5(d=0.9031,v=48,ped) | @99.0 G5(d=0.4167,v=57,ped) | @99.5 D#5(d=0.3698,v=91,ped)
+    - Bar 51 (100.0..102.0): @101.75 C3(d=1.5833,v=37,ped) | @101.7719 D#4(d=0.8469,v=40,ped) | @101.7812 G3(d=1.7375,v=31,ped) | @101.8396 G4(d=0.7167,v=37,ped) | @101.8417 A#3(d=1.5271,v=50,ped) | @101.9198 C5(d=0.6021,v=68,ped)
+    - Bar 53 (104.0..106.0): @104.0 G2(d=0.5083,v=57,ped) | @104.0 D4(d=0.4781,v=64,ped) | @104.0 F4(d=0.476,v=69,ped) | @104.0 A#4(d=0.4646,v=85,ped) | @104.75 G2(d=0.1385,v=47,ped) | @104.75 D4(d=0.1604,v=68,ped) | @104.75 F4(d=0.1365,v=72,ped) | @104.75 A#4(d=0.1521,v=82,ped) | @105.25 G2(d=0.3979,v=54,ped) | @105.25 D4(d=0.2125,v=66,ped) | @105.25 F4(d=0.2302,v=82,ped) | @105.25 A#4(d=0.2115,v=127,ped) | @105.8792 D#4(d=0.5781,v=51,ped)
+    - Bar 54 (106.0..108.0): @106.0 G#2(d=1.526,v=54,ped) | @106.0042 G4(d=0.4302,v=76,ped) | @106.0698 C5(d=0.3667,v=87,ped) | @106.5 D#3(d=0.5458,v=36,ped) | @106.75 G#3(d=0.275,v=41,ped) | @107.0 D#5(d=0.2625,v=48,ped) | @107.2188 D#3(d=0.3281,v=43,ped)
+    - Bar 55 (108.0..110.0): @108.0 D#3(d=1.5208,v=50,ped) | @108.0 D#4(d=0.349,v=36,ped) | @108.0 F4(d=0.424,v=54,ped) | @108.0 G4(d=0.4615,v=54,ped) | @108.0 A#4(d=0.4646,v=91,ped) | @108.5 A#3(d=0.6229,v=39,ped) | @108.75 D#4(d=0.5948,v=48,ped) | @109.25 A#4(d=0.1812,v=116,ped)
+    - Bar 56 (110.0..112.0): @110.0 F3(d=1.0906,v=40,ped) | @110.0 D#4(d=0.5219,v=50,ped) | @110.0 G#4(d=0.5344,v=53,ped) | @110.0 C5(d=0.525,v=53,ped) | @110.5 C4(d=0.5563,v=53,ped) | @111.0 D#4(d=0.1604,v=40,ped) | @111.0 G#4(d=0.1208,v=45,ped) | @111.0 C5(d=0.1281,v=51,ped)
+    - Bar 57 (112.0..114.0): @112.0 C3(d=1.6885,v=46,ped) | @112.0 C4(d=0.4094,v=49,ped) | @112.0 G4(d=0.6062,v=41,ped) | @112.5 G3(d=0.6104,v=37,ped) | @113.0 C4(d=0.6083,v=53,ped) | @113.0 D#4(d=0.4344,v=57,ped) | @113.0 G4(d=0.3333,v=48,ped)
+    - Bar 58 (114.0..116.0): @114.0 G3(d=1.0198,v=57,ped) | @114.5 D4(d=0.0896,v=34,ped) | @115.0 C4(d=0.2146,v=58,ped) | @115.5 G3(d=0.3792,v=36,ped)
+    - Bar 59 (116.0..118.0): @116.0 G3(d=1.5073,v=55,ped) | @116.0 B3(d=0.375,v=65,ped) | @116.0 D4(d=0.2146,v=60,ped) | @116.75 C4(d=0.6229,v=83,ped) | @117.25 D4(d=0.1354,v=74,ped)
+    - Bar 60 (118.0..120.0): @118.0 C3(d=1.6271,v=42,ped) | @118.0 D#4(d=0.4625,v=13,ped) | @118.0 G4(d=0.4365,v=32,ped) | @118.0 C5(d=0.2615,v=41,ped) | @118.5 G3(d=0.2375,v=35,ped) | @118.75 D#5(d=0.2854,v=60,ped) | @119.0 G3(d=0.676,v=45,ped) | @119.25 G4(d=0.3844,v=63,ped) | @119.8552 D4(d=0.7115,v=33,ped) | @119.924 G4(d=0.674,v=41,ped) | @119.975 A#4(d=0.3479,v=64,ped)
+    - Bar 61 (120.0..122.0): @120.0 A#2(d=1.1656,v=45,ped) | @120.5 G3(d=0.6438,v=41,ped) | @121.0 D4(d=0.1,v=36,ped) | @121.0 G4(d=0.1104,v=42,ped) | @121.0 A#4(d=0.0823,v=46,ped) | @121.0 D5(d=0.1021,v=41,ped) | @121.8063 D#4(d=0.5958,v=30,ped) | @121.8844 G4(d=0.5292,v=50,ped) | @121.9656 C5(d=0.3854,v=44,ped)
+    - Bar 62 (122.0..124.0): @122.0 G#2(d=1.6177,v=44,ped) | @122.5 D#3(d=1.149,v=33,ped) | @123.0 D#4(d=0.1135,v=52,ped) | @123.0 C5(d=0.1542,v=61,ped) | @123.5 G#3(d=0.1865,v=61,ped)
+    - Bar 63 (124.0..126.0): @124.0 D#3(d=1.6781,v=50,ped) | @124.0 D#4(d=0.3948,v=45,ped) | @124.0 F4(d=0.3542,v=47,ped) | @124.0 G4(d=0.4583,v=51,ped) | @124.0 A#4(d=0.475,v=62,ped) | @124.5 A#3(d=0.5333,v=34,ped) | @125.0 F4(d=0.1437,v=52,ped) | @125.0 A#4(d=0.4052,v=61,ped) | @125.5 A#3(d=0.201,v=42,ped)
+    - Bar 64 (126.0..128.0): @126.0 F3(d=1.3531,v=36,ped) | @126.0 D#4(d=0.3688,v=37,ped) | @126.0 G#4(d=0.4062,v=56,ped) | @126.0 C5(d=0.3396,v=50,ped) | @126.5 C4(d=0.3615,v=40,ped) | @126.75 D#5(d=0.251,v=61,ped) | @127.0 C4(d=0.2969,v=44,ped) | @127.25 G#4(d=0.1062,v=73,ped)
+    - Bar 65 (128.0..130.0): @128.0 C3(d=1.6635,v=48,ped) | @128.0 D#4(d=0.3375,v=10,ped) | @128.0 G4(d=0.375,v=40,ped) | @128.0 C5(d=0.349,v=66,ped) | @128.5 G3(d=1.1031,v=37,ped) | @128.75 A#3(d=0.7594,v=50,ped) | @129.25 F4(d=0.101,v=62,ped)
+    - Bar 66 (130.0..132.0): @130.0 G3(d=1.7594,v=41,ped) | @131.0 B3(d=0.4625,v=34,ped) | @131.5 C4(d=0.4313,v=41,ped)
+    - Bar 67 (132.0..134.0): @132.0 G3(d=0.426,v=82,ped) | @132.0 D4(d=0.4198,v=56,ped) | @132.5 G3(d=0.3604,v=56,ped) | @132.5 D4(d=0.3479,v=67,ped) | @133.0 G3(d=0.3281,v=85,ped) | @133.0 D4(d=0.1667,v=77,ped) | @133.5 D4(d=0.0437,v=37,ped) | @133.5344 G3(d=0.1677,v=83,ped)
+    - Bar 68 (134.0..136.0): @134.0 C3(d=1.8208,v=57,ped) | @134.5 G3(d=0.3594,v=31,ped) | @134.75 D#4(d=0.1917,v=62,ped) | @134.75 G4(d=0.4292,v=44,ped) | @134.75 C5(d=0.2469,v=47,ped) | @135.0 G3(d=0.3,v=62,ped) | @135.25 D#4(d=0.1,v=45,ped) | @135.25 G4(d=0.3563,v=52,ped) | @135.25 D#5(d=0.1833,v=46,ped) | @135.5 G3(d=0.449,v=61,ped)
+    - Bar 69 (136.0..138.0): @136.0 A#2(d=1.2427,v=63,ped) | @136.0 D4(d=0.3906,v=47,ped) | @136.0 G4(d=0.3573,v=41,ped) | @136.0 A#4(d=0.2583,v=63,ped) | @136.5 G3(d=0.299,v=44,ped) | @136.75 D4(d=0.1406,v=33,ped) | @136.75 D5(d=0.2,v=64,ped) | @137.0 G3(d=0.3219,v=57,ped) | @137.25 G4(d=0.1292,v=59,ped) | @137.7219 D#4(d=0.5896,v=40,ped) | @137.8958 G4(d=0.3823,v=41,ped) | @137.9833 C5(d=0.2875,v=83,ped)
+    - Bar 70 (138.0..140.0): @138.0 G#2(d=1.3896,v=56,ped) | @138.5 D#3(d=0.8094,v=41,ped) | @139.25 C4(d=0.0583,v=68,ped) | @139.25 D#4(d=0.0646,v=87,ped) | @139.25 G#4(d=0.1125,v=66,ped)
+    - Bar 71 (140.0..142.0): @140.0 D#3(d=1.0583,v=63,ped) | @140.0 D#4(d=0.3833,v=61,ped) | @140.0 F4(d=0.3958,v=59,ped) | @140.0 G4(d=0.4927,v=66,ped) | @140.0 A#4(d=0.5052,v=63,ped) | @140.5 A#3(d=0.425,v=59,ped) | @140.75 D#4(d=0.1562,v=66,ped) | @141.25 D3(d=0.4906,v=60,ped) | @141.25 D4(d=0.1385,v=63) | @141.25 F4(d=0.2208,v=54,ped) | @141.25 A#4(d=0.1698,v=64,ped)
+    - Bar 72 (142.0..144.0): @142.0 F3(d=1.5,v=61,ped) | @142.0 D#4(d=0.4417,v=56,ped) | @142.0 G#4(d=0.4969,v=55,ped) | @142.0 C5(d=0.3667,v=52,ped) | @142.5 C4(d=0.5115,v=38,ped) | @143.0 D#4(d=0.1969,v=56,ped) | @143.0 C5(d=0.125,v=40,ped) | @143.0 D#5(d=0.1635,v=65,ped) | @143.5 C4(d=0.1125,v=68,ped)
+    - Bar 73 (144.0..146.0): @144.0 C#3(d=1.3781,v=57,ped) | @144.0 C#4(d=0.2938,v=64,ped) | @144.0 F4(d=0.2906,v=59,ped) | @144.0 G#4(d=0.299,v=52,ped) | @144.25 G#3(d=0.3792,v=34,ped) | @144.5 C#4(d=0.3573,v=64,ped) | @144.75 G#4(d=0.2562,v=56,ped) | @145.0 G#3(d=0.3573,v=54,ped) | @145.25 C#4(d=0.1135,v=71,ped) | @145.7604 G4(d=0.051,v=40,ped) | @145.9708 G3(d=0.5854,v=52,ped)
+    - Bar 74 (146.0..148.0): @146.0104 C5(d=0.725,v=39,ped) | @146.0156 D5(d=0.6562,v=43,ped) | @146.0333 G4(d=0.6875,v=31,ped) | @147.0 G5(d=0.1562,v=47,ped) | @147.5 G2(d=0.4885,v=91,ped) | @147.5 G4(d=0.6698,v=98,ped) | @147.5 B4(d=0.6792,v=96,ped)
+    - Bar 75 (148.0..150.0): @148.25 G2(d=0.3115,v=60,ped) | @148.5 G4(d=0.6094,v=69,ped) | @148.5 B4(d=0.6208,v=96,ped) | @148.75 G2(d=0.2,v=63,ped) | @149.0 C5(d=0.5042,v=90,ped) | @149.5 D5(d=0.1177,v=85,ped) | @149.625 G4(d=0.3312,v=31,ped) | @149.75 C5(d=0.4281,v=39,ped)
+    - Bar 76 (150.0..152.0): @150.0 C3(d=1.6812,v=41,ped) | @150.0 D#5(d=0.2073,v=41,ped) | @150.25 G3(d=0.5167,v=52,ped) | @150.25 G4(d=0.3375,v=41,ped) | @150.75 G5(d=0.25,v=36,ped) | @151.0 G3(d=0.9583,v=50,ped) | @151.25 G4(d=0.1948,v=62,ped) | @151.75 F4(d=0.4615,v=42,ped) | @151.875 A#4(d=0.4354,v=90,ped)
+    - Bar 77 (152.0..154.0): @152.0 A#2(d=1.7177,v=59,ped) | @152.0 D5(d=0.25,v=85,ped) | @152.5 G3(d=0.5604,v=51,ped) | @152.9802 F4(d=0.1427,v=48,ped) | @153.0 A#4(d=0.0865,v=55,ped) | @153.0 D5(d=0.1219,v=59,ped) | @153.0 F5(d=0.0854,v=54,ped) | @153.5052 G3(d=0.1344,v=56,ped) | @153.8271 D#4(d=0.7094,v=31,ped) | @153.9625 G4(d=0.5302,v=50,ped)
+    - Bar 78 (154.0..156.0): @154.0 G#2(d=1.401,v=54,ped) | @154.0 C5(d=0.3521,v=89,ped) | @154.5 D#3(d=0.8271,v=37,ped) | @154.75 D#5(d=0.2,v=48,ped) | @155.0 G#3(d=0.3104,v=46,ped) | @155.25 D#4(d=0.1323,v=68,ped)
+    - Bar 79 (156.0..158.0): @156.0 D#3(d=1.0875,v=65,ped) | @156.0 D#4(d=0.4,v=65,ped) | @156.0 F4(d=0.3792,v=73,ped) | @156.0 A#4(d=0.4208,v=73,ped) | @156.25 G4(d=0.2323,v=19,ped) | @156.5 A#3(d=0.4604,v=48,ped) | @156.75 F4(d=0.1646,v=69,ped) | @157.25 D3(d=0.4979,v=61,ped) | @157.25 D4(d=0.4177,v=56,ped) | @157.25 F4(d=0.425,v=54,ped) | @157.25 A#4(d=0.4646,v=59,ped)
+    - Bar 80 (158.0..160.0): @158.0 F3(d=1.0021,v=52,ped) | @158.0 D#4(d=0.6583,v=55,ped) | @158.0 G#4(d=0.5781,v=48,ped) | @158.0 C5(d=0.4865,v=50,ped) | @159.0 D#4(d=0.1625,v=37,ped) | @159.0 G#4(d=0.1073,v=35,ped) | @159.0 D#5(d=0.1406,v=48,ped)
+    - Bar 81 (160.0..162.0): @160.0 C#3(d=1.3625,v=41,ped) | @160.0 C#4(d=0.4854,v=56,ped) | @160.0 F4(d=0.4083,v=48,ped) | @160.0 G#4(d=0.5,v=44,ped) | @160.5 G#3(d=0.7438,v=46,ped) | @161.0 C#4(d=0.2594,v=50,ped) | @161.0 G#4(d=0.1583,v=35,ped)
+    - Bar 82 (162.0..164.0): @162.0 G2(d=1.0469,v=43,ped) | @162.0 G3(d=0.6458,v=56,ped) | @162.0 C4(d=0.6052,v=65,ped) | @162.0 D4(d=0.6052,v=49,ped) | @163.0 G3(d=0.1229,v=55,ped) | @163.0 C4(d=0.1229,v=53,ped) | @163.0 D4(d=0.125,v=53,ped) | @163.5 G2(d=0.4823,v=73,ped) | @163.5 G3(d=0.7625,v=67,ped) | @163.5 B3(d=0.8135,v=87,ped)
+    - Bar 83 (164.0..166.0): @164.5 G2(d=0.2208,v=42,ped) | @165.0 G3(d=0.0573,v=32,ped) | @165.0 B3(d=0.4844,v=96,ped) | @165.5 C4(d=0.2177,v=54,ped)
+    - Bar 84 (166.0..168.0): @166.0 C3(d=2.4115,v=51,ped) | @166.0 C4(d=0.5219,v=33,ped) | @166.0 F4(d=0.5385,v=48,ped) | @166.0 G4(d=0.524,v=50,ped) | @166.5 G3(d=0.6406,v=53,ped) | @167.0 C4(d=0.4052,v=46,ped) | @167.0 F4(d=0.3438,v=64,ped) | @167.0 G4(d=0.3792,v=61,ped) | @167.5 G3(d=0.976,v=57,ped)
+    - Bar 85 (168.0..170.0): @168.0 C4(d=0.1125,v=55,ped) | @168.0 E4(d=0.1125,v=89,ped) | @168.0 G4(d=0.1302,v=59,ped) | @169.9969 G5(d=0.4271,v=40,ped)
+    - Bar 86 (170.0..172.0): @170.0 C4(d=1.3104,v=51,ped) | @170.0 D#5(d=0.5281,v=26,ped) | @170.0781 D#6(d=0.275,v=58,ped) | @171.8354 D5(d=0.5625,v=37,ped) | @171.9156 F5(d=0.4979,v=52,ped) | @171.9583 A#5(d=0.35,v=69,ped)
+    - Bar 87 (172.0..174.0): @172.0 A#3(d=1.124,v=59,ped) | @173.8917 D#5(d=0.7219,v=30,ped) | @173.9698 G5(d=0.5281,v=36,ped)
+    - Bar 88 (174.0..176.0): @174.0 G#3(d=0.6135,v=45,ped) | @174.0302 C6(d=0.3812,v=51,ped)
+    - Bar 89 (176.0..178.0): @176.0 D#4(d=0.8156,v=53,ped) | @176.0 G5(d=0.4646,v=21,ped) | @176.5 A#4(d=0.5667,v=50) | @177.0 D4(d=0.6031,v=61,ped) | @177.0 F5(d=1.0854,v=52,ped)
+    - Bar 90 (178.0..180.0): @178.0 C4(d=1.426,v=45,ped) | @178.0 D#5(d=0.8302,v=41,ped) | @178.5 G4(d=0.7531,v=34,ped) | @179.0 D#5(d=0.1958,v=48,ped)
+    - Bar 91 (180.0..182.0): @180.0 C#4(d=1.4719,v=52,ped) | @180.0 C#5(d=0.6427,v=71,ped) | @180.5 G#4(d=0.5979,v=36,ped) | @181.0 C#5(d=0.2792,v=50,ped) | @181.0 F5(d=0.2948,v=57,ped)
+    - Bar 92 (182.0..184.0): @182.0 G4(d=0.1333,v=116,ped) | @182.0 G5(d=0.2292,v=83,ped) | @182.25 G4(d=0.1167,v=77,ped) | @182.25 G5(d=0.1115,v=56,ped) | @183.0 G4(d=0.0729,v=127,ped) | @183.0 C6(d=0.1292,v=63,ped) | @183.0 D6(d=0.2792,v=54,ped) | @183.5 G5(d=0.8292,v=80,ped) | @183.5 B5(d=0.7479,v=89,ped)
+    - Bar 93 (184.0..186.0): @184.25 G2(d=0.2604,v=83,ped) | @184.5 G5(d=0.2531,v=66,ped) | @184.5 B5(d=0.2344,v=86,ped) | @184.75 G2(d=0.199,v=63,ped) | @185.0 G5(d=0.4938,v=61,ped) | @185.0 B5(d=0.4448,v=89,ped) | @185.375 C6(d=0.3812,v=81,ped) | @185.75 D6(d=0.0948,v=66,ped) | @185.8906 G5(d=0.3792,v=49,ped) | @185.9333 C6(d=0.3125,v=84,ped)
+    - Bar 94 (186.0..188.0): @186.0 C3(d=1.9396,v=52,ped) | @186.0 D#6(d=0.2552,v=81,ped) | @186.5 G3(d=0.3656,v=56,ped) | @187.0 G3(d=0.5896,v=64,ped) | @187.25 D#4(d=0.5135,v=41,ped) | @187.5 G4(d=0.2177,v=35,ped) | @187.5 C5(d=0.1406,v=64,ped) | @187.75 G3(d=0.3167,v=65,ped)
+    - Bar 95 (188.0..190.0): @188.0 A#2(d=1.5479,v=57,ped) | @188.0 D4(d=0.4885,v=48,ped) | @188.0 G4(d=0.4219,v=73,ped) | @188.0 A#4(d=0.3615,v=68,ped) | @188.5 G3(d=0.2156,v=56,ped) | @188.75 D5(d=0.176,v=56,ped) | @189.0 G3(d=0.2375,v=69,ped) | @189.25 G4(d=0.1042,v=79,ped) | @189.9146 D#4(d=0.4292,v=46,ped) | @189.9573 G4(d=0.3708,v=84,ped) | @189.9865 C5(d=0.3281,v=77,ped)
+    - Bar 96 (190.0..192.0): @190.0 G#2(d=1.574,v=59,ped) | @190.5 D#3(d=0.4938,v=38,ped) | @191.0 D#4(d=0.0927,v=55,ped) | @191.0 C5(d=0.1417,v=76,ped) | @191.25 D#3(d=0.3448,v=61,ped) | @191.5 D#4(d=0.1073,v=66,ped)
+    - Bar 97 (192.0..194.0): @192.0 D#3(d=1.074,v=65,ped) | @192.0 D#4(d=0.4104,v=48,ped) | @192.0 F4(d=0.4021,v=59,ped) | @192.0 G4(d=0.4104,v=55,ped) | @192.0 A#4(d=0.4198,v=56,ped) | @192.5 A#3(d=0.4052,v=42,ped) | @192.75 D#4(d=0.1542,v=47,ped) | @193.25 D3(d=0.3552,v=59,ped) | @193.25 D4(d=0.2115,v=66,ped) | @193.25 F4(d=0.2594,v=63,ped) | @193.25 A#4(d=0.1927,v=77,ped)
+    - Bar 98 (194.0..196.0): @194.0 F3(d=0.3365,v=54,ped) | @194.0 D#4(d=0.3833,v=62,ped) | @194.0 G#4(d=0.3646,v=43,ped) | @194.0 C5(d=0.3771,v=57,ped) | @194.5 F3(d=0.1677,v=40,ped) | @194.75 D#4(d=0.1135,v=54,ped) | @194.75 G#4(d=0.075,v=38,ped) | @194.75 C5(d=0.124,v=55,ped) | @194.75 D#5(d=0.151,v=68,ped) | @195.0 F3(d=0.2281,v=65,ped) | @195.25 D#4(d=0.1583,v=62,ped) | @195.25 G#4(d=0.1094,v=87,ped) | @195.25 C5(d=0.0583,v=37,ped) | @195.5 F3(d=0.1115,v=44,ped)
+    - Bar 99 (196.0..198.0): @196.0 C#3(d=1.2125,v=65,ped) | @196.0 C#4(d=0.3823,v=65,ped) | @196.0 F4(d=0.3469,v=99,ped) | @196.0 G#4(d=0.375,v=87,ped) | @196.5 G#3(d=0.4927,v=58,ped) | @197.0 C#4(d=0.201,v=74,ped) | @197.0 F4(d=0.0927,v=77,ped) | @197.0 G#4(d=0.1448,v=63,ped)
+    - Bar 100 (198.0..200.0): @198.0 G2(d=0.3573,v=48,ped) | @198.25 D3(d=0.3219,v=55,ped) | @198.5 G3(d=0.2917,v=66,ped) | @198.5 C4(d=0.3083,v=87,ped) | @198.5 D4(d=0.3167,v=85,ped) | @198.75 D3(d=0.3115,v=61,ped) | @199.0 C4(d=0.1021,v=50,ped) | @199.0 D4(d=0.0865,v=41,ped) | @199.5 G2(d=1.5688,v=61,ped) | @199.5 G3(d=0.5563,v=51,ped) | @199.5 B3(d=0.6094,v=78,ped) | @199.5 D4(d=0.6021,v=65,ped)
+    - Bar 101 (200.0..202.0): @200.25 D3(d=0.7635,v=31,ped) | @201.0 B3(d=0.5323,v=71,ped) | @201.5 C4(d=0.45,v=63,ped)
+    - Bar 102 (202.0..204.0): @202.0 C3(d=5.9146,v=72,ped) | @202.25 G3(d=5.7,v=48,ped) | @202.5 A#3(d=5.3083,v=44,ped) | @202.7312 D4(d=0.676,v=31,ped) | @203.0521 D#4(d=0.3781,v=35,ped) | @203.4385 G4(d=0.1406,v=29,ped)
+    - Bar 103 (204.0..206.0): @204.2573 D5(d=0.6333,v=42,ped) | @204.6906 D#5(d=0.5385,v=41,ped) | @205.1937 G5(d=0.1719,v=32,ped) | @205.7698 C6(d=0.2562,v=25,ped)
+    - Bar 104 (206.0..208.0): @206.4156 D6(d=0.725,v=22,ped) | @207.0969 D#6(d=0.5219,v=72,ped)
+    - Bar 105 (208.0..210.0): @209.8562 C7(d=0.2906,v=31,ped) | @209.9104 C3(d=0.7104,v=39,ped) | @209.926 D#6(d=0.2052,v=46,ped)
+    - Bar 106 (210.0..212.0): @210.0219 D6(d=0.2635,v=64,ped)
+    - Bar 107 (212.0..214.0): @213.5052 C2(d=0.101,v=32,ped) | @213.9854 C3(d=0.2125,v=47,ped)
 
 ## [MIDI Project] `rock template`
 
