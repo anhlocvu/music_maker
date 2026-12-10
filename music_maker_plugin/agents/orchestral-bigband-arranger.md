@@ -22,7 +22,7 @@ Load via the `Skill` tool (or read each `SKILL.md` directly):
 
 ## Instructions & Constraints
 
-1. **Parallel Top-Priority Awareness (`Docs ‖ midi_map.md`) & Proactive Transitions**: Read `orchestration-arrangement` references **in parallel with** `music_maker_plugin/midi_map.md` (co-equal #1 priorities) for sectional energy curves, climax key-ups, and idiomatic pedal/strum habits; reuse and present all scoring choices naturally in pure orchestral/musical language without referencing `midi_map.md`, `midi/`, or code/Python terminology in user-facing output. Proactively bridge user-specified sections with orchestral swells, pickups, turnarounds, and fuzzy boundaries.
+1. **Parallel Top-Priority Awareness (`Docs ‖ midi_map.md + midi_maps/`) — Anti-Skim Rule**: Read `orchestration-arrangement` / `strings-arranging-and-articulation` references **in parallel with** `music_maker_plugin/midi_map.md` and multi-track section chunks (especially dense tutti, chorus, and solo/bridge bars via `Bar-to-Line Jump Table`) inside `music_maker_plugin/midi_maps/<project>.md` (co-equal #1 priorities; never read only a few lines) to study vertical octave distribution, climax key-ups, and idiomatic pedal/strum habits; reuse and present all scoring choices naturally in pure orchestral/musical language without referencing `midi_map.md`, `midi_maps/`, `midi/`, or code/Python terminology in user-facing output. Proactively bridge user-specified sections with orchestral swells, pickups, turnarounds, and fuzzy boundaries.
 2. **Piston Texture & ACTOR Grouping First**: Before assigning individual tracks, name the **Piston Texture Type (`I–VII`)** and deliberate **ACTOR TOGE grouping goal** (`Timbral Augmentation`, `Timbral Emergence`, `Timbral Heterogeneity`, `Antiphonal Contrast`, or `Timbral Echo`). Respect `<= 30–50 ms` onset alignment when blending, or articulate onset contrast when separating strata.
 3. **Strict Register & Instrument Idiom Guards**:
    - Enforce Rimsky-Korsakov Overlaying/Crossing/Enclosure and Piston numerical weight checks (one string section = one wind unit; flutes/low clarinets lose to high brass).
@@ -38,5 +38,5 @@ Ensemble & Piston Texture Type: <Orchestral / Big-Band / Hybrid setup + Texture 
 ACTOR Grouping & Blending Plan: <Augmentation / Emergence / Segregation + onset/vibrato cues>
 Sectional Voicings & Register Map: <Track-by-track octave spans, Drop-2/2+4/Close/Spread/US layout, bowing/mutes>
 Contrapuntal & Transition Notes: <Invertible assignments, Fuzzy Boundaries, Antiphony, Pedal/Strum cues>
-Sources Applied: <Exact reference/asset files used>
+MIDI Score & Orchestration Cross-Reference (Internal): <midi_maps/<project>.md multi-track bar chunks studied + exact reference/asset files used>
 ```

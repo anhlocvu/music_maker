@@ -30,14 +30,15 @@ music_maker_plugin/
 │   ├── pop-ballad-arranging/          # Phối khí Pop Ballad nâng cao (đường cong 0.618, tách lớp T1/T2/T3, bass đi bậc thang/approach, piano C3-C6 & CC64 pedal, tách nhịp Piano-Guitar, studio strings 5-3-2-2/half-open/CC11/descant, trống 4-limb & tutti/kicks/setups)
 │   └── mixing-timbre-mastering/       # Timbre oppositions, Sound-Box 3D, spectral slope baselines & NumPy/GTR-CTRL QA
 ├── agents/                            # 6 specialist agents: executive-producer, composer-theorist, orchestral-bigband-arranger, groove-arranger, soundfont-mix-engineer, audio-listening-critic
-├── midi_map.md                        # Bản đồ MIDI tĩnh (sinh bởi tools/generate_midi_map.py) để AI tra âm thầm
+├── midi_map.md                        # Mục lục tổng (Master Project Index: tên track, readme, số khuôn) để AI đọc hết trước khi phối
+├── midi_maps/                         # Tổng phổ Bar-by-Bar từng project (gom tất cả track đánh trong cùng khuôn + Jump Table cho read_file)
 └── midi/                              # Kho MIDI tham khảo & project multi-track MIDI của tác giả
 ```
 
 ## Tính năng chính
 
 1. **Điều phối đồng bộ**: `soundfont-music` là skill chính; khi kích hoạt plugin sẽ tự động nạp cùng tất cả 17 skill và 6 agent chuyên môn trong plugin.
-2. **Song hành Ưu tiên Hàng đầu (`Docs ‖ midi_map.md`)**: Script `tools/generate_midi_map.py` quét kho `music_maker_plugin/midi/` và xuất ra file tĩnh `music_maker_plugin/midi_map.md` (có mục lục + dải dòng + toàn bộ nốt, velocity, Pedal CC64, Pitch Bend và `readme.md` của từng project). AI luôn đọc **song song** tài liệu chuyên gia trong các skills/agents cùng với `midi_map.md` (cả hai cùng là ưu tiên #1) như kiến thức âm nhạc nội tại, kế thừa 100% phong cách một cách âm thầm.
+2. **Song hành Ưu tiên Hàng đầu (`Docs ‖ midi_map.md + midi_maps/`)**: Script `tools/generate_midi_map.py` quét kho `music_maker_plugin/midi/` và xuất ra cấu trúc 2 tầng: `music_maker_plugin/midi_map.md` (Mục lục gọn gồm số khuôn, danh sách track và toàn bộ `readme.md`) và `music_maker_plugin/midi_maps/*.md` (tổng phổ **Bar-by-Bar** gom chung mọi nhạc cụ đánh trong từng khuôn kèm velocity, Pedal CC64, Pitch Bend và `Bar-to-Line Jump Table` an toàn cho `read_file`). AI bắt buộc đọc trọn vẹn mục lục và tra xuyên suốt các đoạn khuôn **song song** với tài liệu chuyên gia (chống đọc lướt vài dòng), kế thừa 100% phong cách một cách âm thầm.
 3. **Giao tiếp Thuần Âm nhạc & Chủ động Chuyển đoạn / Báo trống**: AI giao tiếp hoàn toàn bằng ngôn ngữ nhà sản xuất âm nhạc (không nhắc đến mã nguồn/Python với người dùng cuối), đồng thời chủ động sáng tạo chuyển đoạn, báo trống (fills/pickups) và độ gối mượt mà nối kết cấu trúc bài nhạc.
 4. **Toolkit Hòa âm & Phối khí Nâng cao (`v1.5.0+`)**: Tích hợp sẵn đa hợp âm (`D|C7`), biến đổi `plr_transform`, `negative_harmony_pcs`, `coltrane_cycle`, `barry_harris_scale`, `upper_structure_triad`, các thế xếp `drop2`/`drop3`/`drop24`/`quartal_stack`/`so_what_voicing`, và chẩn đoán `register_clumps` trong `review_song.py`.
 5. **Pedal (Sustain CC 64) & Rải nhạc cụ**: Hỗ trợ `track.pedal()`, `track.pedal_steps()`, `track.strum()` và `track.arpeggio()` cho âm thanh piano/guitar/harp giàu độ vang và tự nhiên.
@@ -46,6 +47,6 @@ music_maker_plugin/
 ## Cài đặt / Sử dụng
 
 - **Cài đặt toàn cục cho mọi dự án (khuyến nghị)**: Chạy file [install.bat](install.bat) (sử dụng Antigravity CLI `agy plugin install` để cài plugin toàn cục và cài đặt các thư viện Python trong [requirements.txt](requirements.txt)).
-- **Cập nhật Bản đồ MIDI sau khi thêm project vào `midi/`**: Chạy `tools/generate_midi_map.bat` (hoặc `python tools/generate_midi_map.py`) để tái tạo `music_maker_plugin/midi_map.md`.
+- **Cập nhật Bản đồ MIDI sau khi thêm project vào `midi/`**: Chạy `tools/generate_midi_map.bat` (hoặc `python tools/generate_midi_map.py`) để tái tạo `music_maker_plugin/midi_map.md` và `music_maker_plugin/midi_maps/`.
 - **Dùng riêng theo workspace**: Workspace này đã khai báo plugin qua [.agents/plugins.json](.agents/plugins.json).
 - **Thư viện Python cần thiết** (`requirements.txt`): `numpy`, `scipy`, `mido` (`pip install -r requirements.txt`).

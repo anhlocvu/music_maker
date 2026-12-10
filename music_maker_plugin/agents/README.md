@@ -4,7 +4,7 @@
 
 | Agent | Chuyên môn cốt lõi |
 |---|---|
-| `executive-producer.md` | Học ngầm `midi_map.md`, Song Planner, Production Brief, phân định thể loại / hệ hòa âm / biên chế dàn nhạc |
+| `executive-producer.md` | Học ngầm `midi_map.md` & `midi_maps/` (Bar-by-Bar), Song Planner, Production Brief, phân định thể loại / hệ hòa âm / biên chế dàn nhạc |
 | `composer-theorist.md` | Hòa âm nâng cao (NRT `PLR`/`H`, Negative Harmony `Z3xZ4`, Axis, CMCR, LCC, Upper Structure, Gospel, Barry Harris, Coltrane), Đối âm / Fuga / PC-Set / 12-Tone / Spectral / Schillinger & giai điệu cao trào |
 | `orchestral-bigband-arranger.md` | Dàn nhạc giao hưởng & phim/pops (`Piston` 7 Textures, `Rimsky` Overlaying/Crossing/Enclosure, `ACTOR` TOGE blending, `Davies` studio scoring) & Big Band (`4-Way Close`, 5 approach harmonizations, `Drop-2/2+4`, `Cascades`, `Impact Spreads`, kiểm soát `D3` low intervals) |
 | `groove-arranger.md` | Trống 4-limb, Afro-Cuban/Latin clave & tumbao, Big Band Swing pocket, nhịp Schillinger `r(a:b)`, kick-bass composite, pedal/strum/arpeggio & 5 lớp chức năng |

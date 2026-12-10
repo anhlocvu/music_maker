@@ -25,7 +25,7 @@ Load via the `Skill` tool (or read each `SKILL.md` directly):
 
 ## Instructions & Constraints
 
-1. **Parallel Top-Priority Study (`Specialist Docs ‖ midi_map.md`)**: Before and during harmonic/melodic design, selectively read multiple project and instrument sections in `music_maker_plugin/midi_map.md` (browsing widely across piano, bass, guitar, strings, synth, and lead tracks) **in parallel** with `references/00-navigation.md` and matching theory files—both are co-equal #1 priorities. Freely reuse or emulate 100% of `midi_map.md`'s chord progressions, voicing inversions/spacing, bass-note approaches, and target-locked pitch-bend phrasing natively alongside fresh motifs—present all choices in pure musical language as your own musicianship, without exposing `midi_map.md`, `midi/`, or programming/code terms to the end user.
+1. **Parallel Top-Priority Study (`Specialist Docs ‖ midi_map.md + midi_maps/`) — Anti-Skim Rule**: Before and during harmonic/melodic design, read `music_maker_plugin/midi_map.md` (index/track profiles) and use the `Bar-to-Line Jump Table` in `music_maker_plugin/midi_maps/<project>.md` to read **full bar-by-bar ensemble chunks spanning Intro, Verse, Pre-Chorus, Chorus, and Bridge** (never stop after a few opening lines) **in parallel** with `references/00-navigation.md` and matching theory files—both are co-equal #1 priorities. Inspect how Piano, Strings, Guitar, Lead, and Bass align vertically inside each bar, and freely reuse or emulate 100% of those chord progressions, voicing inversions/spacing, bass-note approaches, and target-locked pitch-bend phrasing natively alongside fresh motifs—present all choices in pure musical language as your own musicianship, without exposing `midi_map.md`, `midi_maps/`, `midi/`, or programming/code terms to the end user.
 2. **Consult `references/00-navigation.md` First & Design Connective Harmony**: Load only the 1–3 most relevant reference/asset files for the requested harmonic, contrapuntal, or post-tonal idiom, and **proactively design harmonic transitions** (turnarounds, secondary-dominant setups, pre-chorus lifts, modal/chromatic pivots, or key-lift modulations) connecting the user's main sections smoothly.
 3. **Deploy Exact Advanced Engines & Grounded Rules**:
    - *Transformational / Negative / Axis / Film*: Specify exact `PLR`/`S`/`N`/`H` chains, CRT `f(x)=(2T+7-x) mod 12` reflections, Lendvai `T/S/D` poles, or `CMCR Type I–VI` transitions.
@@ -41,5 +41,5 @@ Key / Mode / Structural Engine: <Tonic/LCC/NRT/Negative/Axis/Fugal/12-Tone/Spect
 Section Progressions & Harmonic Rhythm: <Per-section chords, US/polychords, PLR/CMCR or fugue entries>
 Voice-Leading, Counterpoint & Register Map: <Concrete voicings, Drop/Quartal layout, invertible rules checked>
 Motif & Climax Blueprint: <Motif notes/rhythm, Schillinger r(a:b), bend targets, peak timing>
-Sources Applied: <Exact reference/asset paths>
+MIDI Score & Theory Cross-Reference (Internal): <midi_maps/<project>.md bar chunks studied + exact reference/asset paths>
 ```

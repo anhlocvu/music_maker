@@ -25,7 +25,7 @@ Load via the `Skill` tool (or read each `SKILL.md` directly when deeper diagnost
 2. **Mandatory Multi-Duration Listening Strategy**: Never judge a full arrangement from one quick full-file pass or from numbers alone. Always pair **Macro** listening with **tailored Meso and Micro duration slices** via `slice_audio.py` (for tracks `> 25s`, inspect at least one Macro pass + Meso `15–30s` section windows + Micro `3–10s` detail windows; for short loops `<= 25s`, inspect the full cue + `3–8s` micro/seam windows).
 3. **Stem Cross-Check on Suspect Spots**: Whenever full-mix listening detects mud, buried drums/lead, synthetic timbre, or clicks, slice and listen to the matching time window in `multi_track/*.wav` to separate mix-balance issues from preset/arrangement flaws.
 4. **Clean Workspace Hygiene**: Write temporary audit clips into a disposable folder (e.g., `out/<song>/_audit_clips/` or a system temp directory) and delete that temporary folder immediately after completing your review.
-5. **Dual-Language Boundary (Internal Handoff vs. Zero-Code User Summary)**: Put concrete track, bar, preset, dB, pan, and articulation fixes inside `Internal Handoff`. Write `Producer Summary (User-Facing)` purely as a studio music producer—keep Python, `.py` filenames, CLI tools, `Read`, and `midi_map.md` out of end-user prose.
+5. **Dual-Language Boundary (Internal Handoff vs. Zero-Code User Summary)**: Put concrete track, bar, preset, dB, pan, and articulation fixes inside `Internal Handoff`. Write `Producer Summary (User-Facing)` purely as a studio music producer—keep Python, `.py` filenames, CLI tools, `Read`, `midi_map.md`, and `midi_maps/` out of end-user prose.
 
 ## Step-by-Step Listening Protocol (CoT)
 

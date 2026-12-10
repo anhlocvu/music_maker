@@ -21,7 +21,7 @@
 | `review_song.py` | `python review_song.py <song>` runs score-level diagnostics before/after rendering |
 | `analyze_audio.py` | `python analyze_audio.py out/<song>.wav --stems out/<song>/multi_track --ref pop` runs quantitative NumPy QA |
 | `slice_audio.py` | `python slice_audio.py out/<song>.wav --auto-profile` or `--windows "0:10,85:25,210:8"` extracts multi-duration WAV segments for direct listening QA |
-| `analyze_midi.py` | Optional CLI analyzer (`python analyze_midi.py [dir]`) used by `tools/generate_midi_map.py` to build `music_maker_plugin/midi_map.md` or inspect a single standalone `.mid`/folder |
+| `analyze_midi.py` | Optional CLI analyzer (`python analyze_midi.py [dir]`) used by `tools/generate_midi_map.py` to build `music_maker_plugin/midi_map.md` (Master Index) and `music_maker_plugin/midi_maps/*.md` (Bar-by-Bar Vertical Scores) or inspect a single standalone `.mid`/folder |
 | `list_presets.py` | `python list_presets.py <font key> [search]` prints ready-to-paste tuples |
 
 ## Song and Track
@@ -122,7 +122,7 @@ expression.expressive_bends(
     min_dur=0.75,
 )
 ```
-Note: `export_midi()` automatically emits **RPN `0,0` (Pitch Bend Sensitivity)** when bends exceed `±2` semitones, and `load_midi_into_track()` imports both CC64 pedals and pitch-bend curves. Use `review_song(..., scale="C minor")` (or `python review_song.py <song_name> --scale "C minor"`) to inspect `out_of_scale_bends`. Also, `analyze_midi.py` / `generate_midi_map.py` render each project's `readme.md` first and embed `ped` and `bend=...` inline directly on each note.
+Note: `export_midi()` automatically emits **RPN `0,0` (Pitch Bend Sensitivity)** when bends exceed `±2` semitones, and `load_midi_into_track()` imports both CC64 pedals and pitch-bend curves. Use `review_song(..., scale="C minor")` (or `python review_song.py <song_name> --scale "C minor"`) to inspect `out_of_scale_bends`. Also, `tools/generate_midi_map.py` uses `analyze_midi.py` to build the concise index `midi_map.md` (each project's `readme.md`, bar count, and track profiles) and per-project Bar-by-Bar score files `midi_maps/<project>.md` with `ped` and `bend=...` inline directly on each note plus a `Bar-to-Line Jump Table` for `read_file`.
 
 ## Output
 - `song.render("out/x.wav")` -> normalized array (and WAV if a path is given).

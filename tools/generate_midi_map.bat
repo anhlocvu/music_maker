@@ -9,7 +9,7 @@ set "NO_PAUSE=0"
 if /I "%~1"=="--no-pause" set "NO_PAUSE=1"
 
 echo ==================================================
-echo   Tao Ban Do MIDI (music_maker_plugin/midi_map.md)
+echo   Tao Ban Do MIDI (midi_map.md + midi_maps/)
 echo ==================================================
 echo.
 
@@ -39,7 +39,7 @@ exit /b 1
 set "EXIT_CODE=%errorlevel%"
 echo.
 if not "%EXIT_CODE%"=="0" goto :failed
-echo [HOAN TAT] Da cap nhat music_maker_plugin\midi_map.md
+echo [HOAN TAT] Da cap nhat music_maker_plugin\midi_map.md va midi_maps\
 if "%NO_PAUSE%"=="0" pause
 exit /b 0
 

@@ -622,3 +622,34 @@ Khắc phục tình trạng AI dựng các đoạn Intro, đoạn hòa tấu kh�
 - `uv run --with numpy --with scipy --with mido python -B -m unittest discover -s tools/tests -v`: **43/43 tests OK** (28.136s).
 - `agy plugin validate --strict music_maker_plugin`: **Validation passed** (`skills 17 · agents 6 · rules 1 · hooks 0 · mcpServers 0 · sidecars 0`, 0 errors, 0 warnings).
 - Kiểm tra JSON `plugin.json`, 0 rò rỉ đường dẫn `tai lieu`, và 0 link Markdown gãy trong `music_maker_plugin/`: **OK**.
+
+---
+
+## Phiên làm việc: 2026-12-10 — Nâng cấp Kiến trúc 2 Tầng `midi_map.md` (Master Index) + `midi_maps/` (Bar-by-Bar Vertical Score)
+
+### Mục tiêu
+Khắc phục tình trạng AI chỉ đọc vài dòng đầu trong `midi_map.md` (trước đây 5.559 dòng, gộp theo từng track dài và dễ chạm trần 46 KB của `read_file`) bằng kiến trúc 2 tầng:
+1. `music_maker_plugin/midi_map.md` trở thành **Master Project Index** gọn nhẹ (~312 dòng) chứa danh mục project, tổng số khuôn (bars), BPM/nhịp, toàn văn `readme.md` và hồ sơ từng track.
+2. `music_maker_plugin/midi_maps/<project>.md` chứa **Tổng phổ theo khuôn (Bar-by-Bar Vertical Score)**: gom tất cả các track thực sự hoạt động vào chung từng `Bar N` (giữ nguyên velocity, micro-timing, CC64 `ped`, và `bend=...[Target]`), kèm **Bảng nhảy theo cụm khuôn (`Bar-to-Line Jump Table`)** chia chunk `<= 24 KB / 16 bars / 140 dòng` để dùng trực tiếp `read_file` không bao giờ bị cắt cụt.
+3. Nâng cấp quy tắc chống đọc lướt (*Anti-Skim Protocol*) trên rules, skills và 6 specialist agents.
+
+### Những thay đổi đã thực hiện
+
+1. **Nâng cấp bộ sinh bản đồ MIDI (`tools/generate_midi_map.py`, `tools/generate_midi_map.bat`)**:
+   - Viết lại `tools/generate_midi_map.py` để sinh `music_maker_plugin/midi_map.md` (Master Project Index) và 14 file tổng phổ Bar-by-Bar trong `music_maker_plugin/midi_maps/`.
+   - Phân loại nhạc cụ chính xác hơn (ưu tiên danh từ cụ thể để `Steel String Guitar`, `acousticbass`, `fill_1..4` không bị phân nhầm), sắp xếp track trong từng khuôn theo thứ tự tổng phổ (`Piano / Keys -> Strings / Pad -> Guitar / Plucked -> Synth / Lead -> Bass -> Drums / Percussion -> Other`).
+   - Sửa lỗi đếm dòng `readme.md` nhiều dòng bằng `splitlines()`, bảo đảm tọa độ `L<start>-L<end>` trong `Bar-to-Line Jump Table` khớp chính xác từng dòng và mọi chunk luôn nằm dưới trần 46.080 bytes của `read_file`.
+
+2. **Kiểm thử đọc thực tế bằng `read_file` & Unit Tests (`tools/tests/test_generate_midi_map.py`)**:
+   - Đọc trọn vẹn `music_maker_plugin/midi_map.md` (312/312 dòng) trong 1 lần `read_file`.
+   - Đọc kiểm chứng trực tiếp bằng `read_file` theo `Bar-to-Line Jump Table` trên `ballad_song_template.md` (`Bars 46–50`: `L361-L400`), `my_ballad_beat.md` (`Bars 43–48`: `L251-L304`), `don_t_stop_til_you_get_enough.md` (`Bars 86–94`: `L293-L319`), `come_take_my_hand_techno_template.md`, `have_a_nice_day_jazz_template.md`, `hoa_va_vay.md`, và `rock_template.md` — không có chunk nào bị nghẽn hay cắt byte.
+   - Bổ sung `tools/tests/test_generate_midi_map.py` (2 test cases kiểm tra Bar-by-Bar stacking, tọa độ Jump Table và phân loại nhạc cụ).
+
+3. **Khóa quy trình chống đọc lướt cho Rules, Skills & Agents**:
+   - Cập nhật `music_maker_plugin/rules/AGENTS.md`: Thêm *Mandatory Anti-Skim Protocol* (đọc 100% `midi_map.md` -> đọc nhiều cụm khuôn xuyên suốt Intro/Verse/Transition-Fill/Chorus/Bridge/Outro trong `midi_maps/<project>.md` qua Jump Table -> học tương tác dọc giữa các track trong cùng khuôn -> ghi nhận nội bộ và giữ ẩn tuyệt đối với người dùng cuối).
+   - Cập nhật đồng bộ 6 agents (`executive-producer.md`, `composer-theorist.md`, `groove-arranger.md`, `orchestral-bigband-arranger.md`, `soundfont-mix-engineer.md`, `audio-listening-critic.md`, `agents/README.md`), `soundfont-music/{SKILL.md,references/toolkit.md}`, `producer-mindset-workflow/{SKILL.md,references/song-planner-protocol.md,references/style-reference-and-copyright.md}`, và `README.md`.
+
+### Kiểm thử sau cùng
+- `uv run --with numpy --with scipy --with mido python -B -m unittest tools/tests/test_generate_midi_map.py -v`: **2/2 tests OK**.
+- `cmd /c "tools\generate_midi_map.bat --no-pause"`: Sinh thành công `midi_map.md` (312 lines) + 14 file trong `music_maker_plugin/midi_maps/`.
+- `agy plugin validate --strict music_maker_plugin`: **Validation passed** (`skills 17 · agents 6 · rules 1 · hooks 0 · mcpServers 0 · sidecars 0`).
